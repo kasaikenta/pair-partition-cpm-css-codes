@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "r": 14,
+  "p": 41,
+  "linear_system": {
+    "variables": 98,
+    "pairing_equations": 112,
+    "row_offset_gauge_equations": 7,
+    "rank": 92,
+    "nullity": 6
+  },
+  "nonzero_constraints": {
+    "raw_total": 1428,
+    "unique_projective": 322,
+    "forced_zero": 0,
+    "complete_projective_line_found": false
+  },
+  "cpsat": {
+    "gauge_distinct_assignments_generated": 32,
+    "elapsed_seconds": 19.977857417194173
+  },
+  "distance_screen": {
+    "assignments_passing_complete_weight_14_audit": 29,
+    "assignments_remaining_after_randomized_weight_16_hunt": 24,
+    "complete_weight_16_audits_before_first_success": 7,
+    "adopted_candidate_index": 9
+  }
+}

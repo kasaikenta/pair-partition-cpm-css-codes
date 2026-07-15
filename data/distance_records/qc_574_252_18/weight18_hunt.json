@@ -1,0 +1,753 @@
+{
+  "candidate": "[local path removed]",
+  "candidate_sha256": "de35e12e8dca5bc0e851a5edad3244004ff9ae80fae1154e617c48257b33e1f5",
+  "logical_found": true,
+  "logical_side_request": "both",
+  "max_weight": 18,
+  "method": "randomized exact native DFS under row and slot relabelings",
+  "n": 574,
+  "p": 41,
+  "r": 14,
+  "results": [
+    {
+      "complete": false,
+      "elapsed_sec": 8.00078775,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "X",
+      "old_slot_by_new": [
+        1,
+        3,
+        5,
+        13,
+        9,
+        8,
+        6,
+        7,
+        4,
+        10,
+        2,
+        0,
+        11,
+        12
+      ],
+      "root_new_slot": 7,
+      "root_original_slot": 7,
+      "seed": 202607201418,
+      "states": 14790656,
+      "support": [],
+      "trial": 0,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.002539458,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "Z",
+      "old_slot_by_new": [
+        7,
+        12,
+        13,
+        5,
+        1,
+        4,
+        10,
+        0,
+        2,
+        3,
+        8,
+        9,
+        11,
+        6
+      ],
+      "root_new_slot": 13,
+      "root_original_slot": 6,
+      "seed": 202607201419,
+      "states": 14786560,
+      "support": [],
+      "trial": 1,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.000671375,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "X",
+      "old_slot_by_new": [
+        7,
+        1,
+        5,
+        10,
+        13,
+        3,
+        8,
+        11,
+        12,
+        0,
+        2,
+        4,
+        9,
+        6
+      ],
+      "root_new_slot": 6,
+      "root_original_slot": 8,
+      "seed": 202607201420,
+      "states": 16437248,
+      "support": [],
+      "trial": 2,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.002365708,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "Z",
+      "old_slot_by_new": [
+        4,
+        10,
+        6,
+        8,
+        11,
+        1,
+        3,
+        5,
+        7,
+        12,
+        9,
+        13,
+        0,
+        2
+      ],
+      "root_new_slot": 9,
+      "root_original_slot": 12,
+      "seed": 202607201421,
+      "states": 15024128,
+      "support": [],
+      "trial": 3,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.002279459,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "X",
+      "old_slot_by_new": [
+        8,
+        13,
+        1,
+        0,
+        12,
+        9,
+        10,
+        4,
+        11,
+        5,
+        7,
+        6,
+        3,
+        2
+      ],
+      "root_new_slot": 10,
+      "root_original_slot": 7,
+      "seed": 202607201422,
+      "states": 14548992,
+      "support": [],
+      "trial": 4,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.002265791,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "Z",
+      "old_slot_by_new": [
+        3,
+        1,
+        4,
+        10,
+        13,
+        12,
+        8,
+        9,
+        6,
+        11,
+        5,
+        0,
+        7,
+        2
+      ],
+      "root_new_slot": 13,
+      "root_original_slot": 2,
+      "seed": 202607201423,
+      "states": 15155200,
+      "support": [],
+      "trial": 5,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.002348458,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "X",
+      "old_slot_by_new": [
+        12,
+        4,
+        1,
+        9,
+        11,
+        0,
+        6,
+        8,
+        5,
+        7,
+        13,
+        2,
+        3,
+        10
+      ],
+      "root_new_slot": 0,
+      "root_original_slot": 12,
+      "seed": 202607201424,
+      "states": 14786560,
+      "support": [],
+      "trial": 6,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.002400875,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "Z",
+      "old_slot_by_new": [
+        8,
+        12,
+        11,
+        5,
+        1,
+        10,
+        2,
+        4,
+        7,
+        0,
+        3,
+        13,
+        6,
+        9
+      ],
+      "root_new_slot": 9,
+      "root_original_slot": 0,
+      "seed": 202607201425,
+      "states": 16244736,
+      "support": [],
+      "trial": 7,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 4.507271291,
+      "in_boundary": false,
+      "incomplete_reason": "logical_found_early_stop",
+      "independently_verified": true,
+      "kernel_syndrome_weight": 0,
+      "logical_found": true,
+      "logical_side": "X",
+      "old_slot_by_new": [
+        0,
+        12,
+        10,
+        8,
+        2,
+        7,
+        1,
+        4,
+        13,
+        5,
+        11,
+        6,
+        3,
+        9
+      ],
+      "root_new_slot": 8,
+      "root_original_slot": 13,
+      "seed": 202607201426,
+      "states": 8127495,
+      "support": [
+        5,
+        12,
+        13,
+        52,
+        62,
+        74,
+        77,
+        118,
+        137,
+        187,
+        204,
+        364,
+        373,
+        412,
+        445,
+        450,
+        461,
+        521
+      ],
+      "trial": 8,
+      "weight": 18
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.001968292,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "Z",
+      "old_slot_by_new": [
+        2,
+        0,
+        4,
+        3,
+        9,
+        5,
+        11,
+        8,
+        7,
+        13,
+        1,
+        12,
+        6,
+        10
+      ],
+      "root_new_slot": 11,
+      "root_original_slot": 12,
+      "seed": 202607201427,
+      "states": 15835136,
+      "support": [],
+      "trial": 9,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.000623333,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "X",
+      "old_slot_by_new": [
+        4,
+        7,
+        9,
+        13,
+        11,
+        6,
+        0,
+        12,
+        1,
+        2,
+        5,
+        3,
+        10,
+        8
+      ],
+      "root_new_slot": 4,
+      "root_original_slot": 11,
+      "seed": 202607201428,
+      "states": 14970880,
+      "support": [],
+      "trial": 10,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.001651209,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "Z",
+      "old_slot_by_new": [
+        9,
+        1,
+        10,
+        7,
+        13,
+        8,
+        2,
+        3,
+        4,
+        11,
+        0,
+        12,
+        5,
+        6
+      ],
+      "root_new_slot": 3,
+      "root_original_slot": 7,
+      "seed": 202607201429,
+      "states": 14426112,
+      "support": [],
+      "trial": 11,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.0012045,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "X",
+      "old_slot_by_new": [
+        5,
+        0,
+        12,
+        7,
+        3,
+        10,
+        4,
+        8,
+        2,
+        1,
+        6,
+        13,
+        11,
+        9
+      ],
+      "root_new_slot": 8,
+      "root_original_slot": 2,
+      "seed": 202607201430,
+      "states": 14282752,
+      "support": [],
+      "trial": 12,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.001517583,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "Z",
+      "old_slot_by_new": [
+        7,
+        4,
+        8,
+        2,
+        12,
+        10,
+        0,
+        5,
+        3,
+        1,
+        13,
+        9,
+        6,
+        11
+      ],
+      "root_new_slot": 9,
+      "root_original_slot": 1,
+      "seed": 202607201431,
+      "states": 14393344,
+      "support": [],
+      "trial": 13,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.000223708,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "X",
+      "old_slot_by_new": [
+        2,
+        9,
+        0,
+        1,
+        13,
+        4,
+        5,
+        7,
+        11,
+        8,
+        10,
+        3,
+        6,
+        12
+      ],
+      "root_new_slot": 0,
+      "root_original_slot": 2,
+      "seed": 202607201432,
+      "states": 13725696,
+      "support": [],
+      "trial": 14,
+      "weight": null
+    },
+    {
+      "complete": false,
+      "elapsed_sec": 8.000494083,
+      "in_boundary": null,
+      "incomplete_reason": "time_limit",
+      "independently_verified": false,
+      "kernel_syndrome_weight": null,
+      "logical_found": false,
+      "logical_side": "Z",
+      "old_slot_by_new": [
+        0,
+        3,
+        6,
+        10,
+        5,
+        2,
+        1,
+        7,
+        4,
+        9,
+        13,
+        8,
+        11,
+        12
+      ],
+      "root_new_slot": 4,
+      "root_original_slot": 5,
+      "seed": 202607201433,
+      "states": 15593472,
+      "support": [],
+      "trial": 15,
+      "weight": null
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 16
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 17
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 18
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 19
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 20
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 21
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 22
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 23
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 24
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 25
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 26
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 27
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 28
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 29
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 30
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 31
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 32
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 33
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 34
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 35
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 36
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 37
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 38
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 39
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 40
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 41
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 42
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 43
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 44
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 45
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 46
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 47
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 48
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 49
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 50
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 51
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 52
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 53
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 54
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 55
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 56
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 57
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 58
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 59
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 60
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 61
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 62
+    },
+    {
+      "skipped_after_witness": true,
+      "trial": 63
+    }
+  ],
+  "scope": "Witness hunt only. A run without a witness is not a lower-bound certificate."
+}

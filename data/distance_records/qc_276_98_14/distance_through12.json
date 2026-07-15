@@ -1,0 +1,86 @@
+{
+  "branch_shards": 1,
+  "candidate": "../array.json",
+  "candidate_sha256": "7642848d9e21d9b423b2fdbc7ca5a3c1dd0a8e21aabc7543e38b185c7e84a8e9",
+  "certifies_css_distance_at_least": 14,
+  "complete": true,
+  "max_weight_searched": 12,
+  "method": "exact connected-kernel circuit search with cyclic and minimum-slot ownership",
+  "n": 276,
+  "p": 23,
+  "parity_assumption": {
+    "all_kernel_vectors_have_even_weight": true,
+    "reason": "in an all-one CPM row family, the sum of all lifted rows is the all-one vector"
+  },
+  "r": 12,
+  "reject": false,
+  "sides": {
+    "X": {
+      "certifies_distance_at_least": 14,
+      "complete": true,
+      "completed_root_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "cpu_elapsed_sec": 0.975912041,
+      "logical_examples": [],
+      "pending_assignments": [],
+      "reject": false,
+      "stats": {
+        "boundary_closed_orbits": 4,
+        "children_pushed": 32125743,
+        "closed_paths": 4,
+        "memo_clears": 0,
+        "nonboundary_closed_orbits": 0,
+        "states": 3233295,
+        "syndrome_lower_bound_prunes": 28892460,
+        "translation_or_duplicate_state_prunes": 0,
+        "weight_prunes": 0
+      }
+    },
+    "Z": {
+      "certifies_distance_at_least": 14,
+      "complete": true,
+      "completed_root_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "cpu_elapsed_sec": 1.0194633339999999,
+      "logical_examples": [],
+      "pending_assignments": [],
+      "reject": false,
+      "stats": {
+        "boundary_closed_orbits": 4,
+        "children_pushed": 33263073,
+        "closed_paths": 4,
+        "memo_clears": 0,
+        "nonboundary_closed_orbits": 0,
+        "states": 3339186,
+        "syndrome_lower_bound_prunes": 29923899,
+        "translation_or_duplicate_state_prunes": 0,
+        "weight_prunes": 0
+      }
+    }
+  },
+  "wall_elapsed_sec": 0.5279661670792848
+}

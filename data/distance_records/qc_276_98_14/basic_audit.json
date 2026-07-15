@@ -1,0 +1,62 @@
+{
+  "accepted_basic_girth6_gate": true,
+  "construction": "4x12 all-one CPM lift on both CSS sides",
+  "css": {
+    "mixed_overlap_histogram": {
+      "0": 6256,
+      "2": 2208
+    },
+    "odd_overlap_count": 0,
+    "overlap_other_than_0_or_2_count": 0
+  },
+  "cycle_length_convention": "All cycle lengths are Tanner-graph lengths.",
+  "cyclic_order": {
+    "column": "lift*r + slot",
+    "row": "family*p + lifted_check",
+    "translation": "lift -> lift+1 mod p"
+  },
+  "dimensions": {
+    "k": 98,
+    "rank_hx": 89,
+    "rank_hz": 89
+  },
+  "failures": [],
+  "kernel_weight_parity": {
+    "all_kernel_vectors_have_even_weight": true,
+    "reason": "the sum of all rows in any one CPM family is the all-one vector"
+  },
+  "parameters": {
+    "family_count": 4,
+    "m_x": 92,
+    "m_z": 92,
+    "n": 276,
+    "p": 23,
+    "r": 12
+  },
+  "same_side_cycles": {
+    "hx_tanner_4": 0,
+    "hx_tanner_6": 5980,
+    "hx_tanner_6_type_count": 260,
+    "hx_tanner_girth": 6,
+    "hz_tanner_4": 0,
+    "hz_tanner_6": 5980,
+    "hz_tanner_6_type_count": 260,
+    "hz_tanner_girth": 6
+  },
+  "schema_version": 1,
+  "source": "../candidate.json",
+  "weights": {
+    "hx_column": {
+      "4": 276
+    },
+    "hx_row": {
+      "12": 92
+    },
+    "hz_column": {
+      "4": 276
+    },
+    "hz_row": {
+      "12": 92
+    }
+  }
+}

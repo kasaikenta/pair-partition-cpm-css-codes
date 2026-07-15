@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "candidate": "../candidate.json",
+  "candidate_sha256": "5e554720f5233e097b04ff75d2bf7e3d6eb2af5fde39f249b3261a829a70d7f5",
+  "scope": "Randomized time-limited witness hunts only. Failure to find a witness is not a lower-bound certificate.",
+  "side": "X",
+  "runs": [
+    {
+      "max_weight": 20,
+      "trials": 64,
+      "time_limit_per_trial_sec": 10,
+      "total_states": 1111400448,
+      "logical_found": false
+    },
+    {
+      "max_weight": 22,
+      "trials": 64,
+      "time_limit_per_trial_sec": 10,
+      "total_states": 980561920,
+      "logical_found": false
+    },
+    {
+      "max_weight": 24,
+      "trials": 32,
+      "time_limit_per_trial_sec": 10,
+      "total_states": 601882624,
+      "logical_found": false
+    }
+  ]
+}

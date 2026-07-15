@@ -1,0 +1,57 @@
+{
+  "branch_shards": 64,
+  "candidate": "../candidate.json",
+  "candidate_sha256": "5e554720f5233e097b04ff75d2bf7e3d6eb2af5fde39f249b3261a829a70d7f5",
+  "certifies_css_distance_at_least": null,
+  "complete": true,
+  "max_weight_searched": 18,
+  "method": "exact connected-kernel circuit search with cyclic and minimum-slot ownership",
+  "n": 944,
+  "p": 59,
+  "parity_assumption": {
+    "all_kernel_vectors_have_even_weight": true,
+    "reason": "in an all-one CPM row family, the sum of all lifted rows is the all-one vector"
+  },
+  "r": 16,
+  "reject": false,
+  "sides": {
+    "X": {
+      "certifies_distance_at_least": 20,
+      "complete": true,
+      "completed_root_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "cpu_elapsed_sec": 52784.185614461945,
+      "logical_examples": [],
+      "pending_assignments": [],
+      "reject": false,
+      "stats": {
+        "boundary_closed_orbits": 4,
+        "children_pushed": 975108591071,
+        "closed_paths": 4,
+        "memo_clears": 0,
+        "nonboundary_closed_orbits": 0,
+        "states": 69515630094,
+        "syndrome_lower_bound_prunes": 905592962001,
+        "translation_or_duplicate_state_prunes": 0,
+        "weight_prunes": 0
+      }
+    }
+  },
+  "wall_elapsed_sec": 3118.1258977500256
+}

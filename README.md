@@ -100,13 +100,18 @@ requires a separate complete low-weight search; see `software/cpm_distance/`.
 | `qc_590_240_12` | `[[590,240,12]]` | 6 | (3,10) | 59 |
 | `qc_1524_766_14` | `[[1524,766,14]]` | 6 | (3,12) | 127 |
 | `qc_3122_1788_16` | `[[3122,1788,16]]` | 6 | (3,14) | 223 |
+| `qc_276_98_14` | `[[276,98,14]]` | 6 | (4,12) | 23 |
 | `qc_372_130_16` | `[[372,130,16]]` | 6 | (4,12) | 31 |
 | `qc_518_228_16` | `[[518,228,16]]` | 6 | (4,14) | 37 |
+| `qc_574_252_18` | `[[574,252,18]]` | 6 | (4,14) | 41 |
 | `qc_848_430_18` | `[[848,430,18]]` | 6 | (4,16) | 53 |
+| `qc_944_478_ge20` | `[[944,478,>=20]]` | 6 | (4,16) | 59 |
 
-The values of `d` are the distances reported in the accompanying paper.  The
-construction script checks the matrix construction data; the distance verifier
-is provided separately so that distance searches can be rerun when needed.
+The values of `d` are the distances reported in the accompanying paper, except
+that `qc_944_478_ge20` is recorded with the certified lower bound `d >= 20`.
+The construction script checks the matrix construction data; the distance
+verifier is provided separately so that distance searches can be rerun when
+needed.
 
 Distance records for the paper instances are under `data/distance_records/`.
 For the column-weight-three instances, the `distance_{X,Z}_lower.json` files

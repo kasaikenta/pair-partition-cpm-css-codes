@@ -8,7 +8,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/tsubame_cpm_distance_20260715/collected/qc848_c0001_X_w16_r01_02.json",
       "base_types": [
         1,
         6,
@@ -72,7 +71,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/tsubame_cpm_distance_qc848_seed7_20260715/collected/qc848_fseed7_Z_w16_r00_16.json",
       "base_types": [
         10,
         7,
@@ -136,7 +134,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/tsubame_cpm_distance_qc848_seed8_20260715/collected/qc848_fseed8_Z_w16_r00_16.json",
       "base_types": [
         7,
         3,
@@ -200,7 +197,6 @@
       "P": 53,
       "L": 16,
       "weight": 14,
-      "source": "output/tsubame_cpm_distance_qc848_more_cpu40_20260715/collected/qc848_seed20l_Z_w16_r00_16.json",
       "base_types": [
         4,
         13,
@@ -258,7 +254,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/tsubame_cpm_distance_qc848_compact_20260715/collected/qc848_c0002_X_w16_r00_16.json",
       "base_types": [
         4,
         15,
@@ -322,7 +317,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/tsubame_cpm_distance_qc848_compact_20260715/collected/qc848_fseed2_X_w16_r00_16.json",
       "base_types": [
         5,
         15,
@@ -386,7 +380,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/qc848_seeds38_46_cpu40_20260715/collected/qc848_seed46_X_w16_r00_16.json",
       "base_types": [
         7,
         6,
@@ -450,7 +443,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/qc848_seeds53_54_cpu40_20260715/collected/qc848_seed54_X_w16_r00_16.json",
       "base_types": [
         10,
         13,
@@ -514,7 +506,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/qc848_more_cpu40_20260715/collected/qc848_seed17p_X_w16_r00_16.json",
       "base_types": [
         9,
         6,
@@ -578,7 +569,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/qc848_more_cpu40_20260715/collected/qc848_seed17p_Z_w16_r00_16.json",
       "base_types": [
         3,
         8,
@@ -642,7 +632,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/qc848_seeds32_33_34_36_cpu40_20260715/collected/qc848_seed33l_X_w16_r00_16.json",
       "base_types": [
         2,
         14,
@@ -706,7 +695,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/qc848_seeds32_33_34_36_cpu40_20260715/collected/qc848_seed33l_Z_w16_r00_16.json",
       "base_types": [
         0,
         7,
@@ -770,7 +758,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/qc848_seeds57_72_x_cpu40_20260715/collected/qc848_seed61_X_w16_r00_16.json",
       "base_types": [
         14,
         9,
@@ -834,7 +821,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/qc848_seeds57_72_x_cpu40_20260715/collected/qc848_seed62_X_w16_r00_16.json",
       "base_types": [
         7,
         11,
@@ -898,7 +884,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/qc848_seeds57_72_x_cpu40_20260715/collected/qc848_seed65_X_w16_r00_16.json",
       "base_types": [
         12,
         4,
@@ -962,7 +947,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/qc848_seed27_cpu40_20260715/collected/qc848_seed27l_Z_w16_r00_16.json",
       "base_types": [
         2,
         12,
@@ -1026,7 +1010,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/qc848_seeds32_33_34_36_cpu40_20260715/output/qc848_seed34l_X_w16_r00_16.json",
       "base_types": [
         10,
         15,
@@ -1090,7 +1073,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/qc848_seeds57_72_x_cpu40_20260715/output/qc848_seed58_X_w16_r00_16.json",
       "base_types": [
         6,
         14,
@@ -1154,7 +1136,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "output/qc848_seeds57_72_x_cpu40_20260715/output/qc848_seed70_X_w16_r00_16.json",
       "base_types": [
         12,
         12,
@@ -1218,7 +1199,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "/Users/kasaikenta/Dropbox/Projects/QC_CSS_590_240_12_Source_Package/output/tsubame_results_qc848_20260715/cpm_distance_pair_partition_paid_qc848_projected150_176_x_cpu40_20260715/qc848_pseed153_X_w16_r00_16.json",
       "base_types": [
         6,
         9,
@@ -1282,7 +1262,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "/Users/kasaikenta/Dropbox/Projects/QC_CSS_590_240_12_Source_Package/output/tsubame_results_qc848_20260715/cpm_distance_pair_partition_paid_qc848_seeds53_54_cpu40_20260715/qc848_seed53_X_w16_r00_16.json",
       "base_types": [
         9,
         12,
@@ -1346,7 +1325,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "/Users/kasaikenta/Dropbox/Projects/QC_CSS_590_240_12_Source_Package/output/tsubame_results_qc848_20260715/cpm_distance_pair_partition_paid_qc848_seeds53_54_cpu40_20260715/qc848_seed53_Z_w16_r00_16.json",
       "base_types": [
         2,
         6,
@@ -1410,7 +1388,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "/Users/kasaikenta/Dropbox/Projects/QC_CSS_590_240_12_Source_Package/output/tsubame_results_qc848_20260715/cpm_distance_pair_partition_paid_qc848_seeds32_33_34_36_cpu40_20260715/qc848_seed32l_Z_w16_r00_16.json",
       "base_types": [
         5,
         9,
@@ -1474,7 +1451,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "/Users/kasaikenta/Dropbox/Projects/QC_CSS_590_240_12_Source_Package/output/tsubame_results_qc848_20260715/cpm_distance_pair_partition_paid_qc848_seeds57_72_x_cpu40_20260715/qc848_seed68_X_w16_r00_16.json",
       "base_types": [
         10,
         1,
@@ -1538,7 +1514,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "/Users/kasaikenta/Dropbox/Projects/QC_CSS_590_240_12_Source_Package/output/tsubame_results_qc848_20260715/cpm_distance_pair_partition_paid_qc848_seeds57_72_x_cpu40_20260715/qc848_seed59_X_w16_r00_16.json",
       "base_types": [
         2,
         14,
@@ -1602,7 +1577,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "/Users/kasaikenta/Dropbox/Projects/QC_CSS_590_240_12_Source_Package/output/tsubame_results_qc848_20260715/cpm_distance_pair_partition_paid_qc848_seeds32_33_34_36_cpu40_20260715/qc848_seed32l_X_w16_r00_16.json",
       "base_types": [
         1,
         8,
@@ -1666,7 +1640,6 @@
       "P": 53,
       "L": 16,
       "weight": 16,
-      "source": "/Users/kasaikenta/Dropbox/Projects/QC_CSS_590_240_12_Source_Package/output/tsubame_results_qc848_20260715/cpm_distance_pair_partition_paid_qc848_seeds57_72_x_cpu40_20260715/qc848_seed57_X_w16_r00_16.json",
       "base_types": [
         12,
         0,

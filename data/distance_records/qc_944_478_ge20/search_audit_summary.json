@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "r": 16,
+  "p": 59,
+  "source_pairing": {
+    "p": 53,
+    "candidate_sha256": "f472c9382082db18e0fdc2f010b803cd51e9b2d54bd6c08a0b7ef1d1b562811f"
+  },
+  "linear_system": {
+    "variables": 112,
+    "pairing_equations": 128,
+    "row_offset_gauge_equations": 7,
+    "rank": 105,
+    "nullity": 7
+  },
+  "nonzero_constraints": {
+    "raw_total": 1888,
+    "unique_projective": 560,
+    "forced_zero": 0,
+    "complete_projective_line_found": false
+  },
+  "cpsat": {
+    "gauge_distinct_assignments_generated": 24,
+    "elapsed_seconds": 26.104677041061223,
+    "seed": 202607211659
+  },
+  "adopted_assignment": {
+    "candidate_index": 2,
+    "candidate_sha256": "5e554720f5233e097b04ff75d2bf7e3d6eb2af5fde39f249b3261a829a70d7f5",
+    "complete_two_side_exclusion_through_weight": 16,
+    "complete_one_side_exclusion_through_weight": 18,
+    "opposite_side_covered_by_verified_css_swap": true
+  }
+}

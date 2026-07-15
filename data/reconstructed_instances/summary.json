@@ -66,6 +66,18 @@
     "d": 16
   },
   {
+    "M_rows": 4,
+    "J": 4,
+    "L": 12,
+    "P": 23,
+    "g": 6,
+    "n": 276,
+    "k": 98,
+    "d": 14,
+    "exact_distance_known": true,
+    "instance": "qc_276_98_14"
+  },
+  {
     "instance": "qc_372_130_16",
     "M_rows": 4,
     "J": 4,
@@ -88,6 +100,18 @@
     "d": 16
   },
   {
+    "M_rows": 4,
+    "J": 4,
+    "L": 14,
+    "P": 41,
+    "g": 6,
+    "n": 574,
+    "k": 252,
+    "d": 18,
+    "exact_distance_known": true,
+    "instance": "qc_574_252_18"
+  },
+  {
     "instance": "qc_848_430_18",
     "M_rows": 4,
     "J": 4,
@@ -97,5 +121,18 @@
     "n": 848,
     "k": 430,
     "d": 18
+  },
+  {
+    "M_rows": 4,
+    "J": 4,
+    "L": 16,
+    "P": 59,
+    "g": 6,
+    "n": 944,
+    "k": 478,
+    "d": 20,
+    "exact_distance_known": false,
+    "distance_lower_bound": 20,
+    "instance": "qc_944_478_ge20"
   }
 ]

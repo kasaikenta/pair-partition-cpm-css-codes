@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "candidate": "[local path removed]",
+  "candidate_sha256": "34b4da2734d63ce6094256727640d47bbdbd3d9ac4edcd4648a66df315592272",
+  "p": 41,
+  "r": 14,
+  "qc_equivalences_x_to_z_checked": 1,
+  "css_swap_found": true,
+  "distance_consequence": "the Hamming-isometric coordinate permutation swaps row(H_X) and row(H_Z), so d_X = d_Z",
+  "witness": {
+    "multiplier": 40,
+    "slot_permutation": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "coordinate_lift_shifts": [
+      0,
+      32,
+      4,
+      15,
+      8,
+      26,
+      3,
+      0,
+      32,
+      4,
+      15,
+      8,
+      26,
+      3
+    ],
+    "row_permutation_x_to_z": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "check_lift_shifts_x_to_z": [
+      0,
+      13,
+      1,
+      24
+    ],
+    "row_permutation_z_to_x": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "check_lift_shifts_z_to_x": [
+      0,
+      13,
+      24,
+      1
+    ]
+  },
+  "expanded_verification": {
+    "valid_css_swap": true,
+    "hx_maps_exactly_to_hz_rows": true,
+    "hz_maps_exactly_to_hx_rows": true,
+    "expanded_hx_row_count": 164,
+    "expanded_hz_row_count": 164
+  }
+}

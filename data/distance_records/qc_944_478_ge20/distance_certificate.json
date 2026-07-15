@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "parameters": {
+    "n": 944,
+    "k": 478,
+    "p": 59,
+    "r": 16,
+    "column_weight": 4,
+    "row_weight": 16
+  },
+  "candidate": "../candidate.json",
+  "candidate_sha256": "5e554720f5233e097b04ff75d2bf7e3d6eb2af5fde39f249b3261a829a70d7f5",
+  "claim": {
+    "certifies_css_distance_at_least": 20,
+    "exact_distance_known": false
+  },
+  "lower_bound_proof": {
+    "audited_side": "X",
+    "complete_exact_exclusion_through_weight": 18,
+    "audited_side_distance_at_least": 20,
+    "even_kernel_weight": true,
+    "opposite_side_inference": "An explicitly verified Hamming-isometric QC coordinate permutation swaps the expanded Hx and Hz row sets, hence d_X = d_Z.",
+    "distance_report": "distance_through18_X.json",
+    "css_swap_report": "css_swap_audit.json"
+  },
+  "upper_bound": {
+    "known": false,
+    "note": "Time-limited randomized searches found no logical witness through requested maximum weights 20, 22, and 24; this is not an exact exclusion above weight 18."
+  }
+}
