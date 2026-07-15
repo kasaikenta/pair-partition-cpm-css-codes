@@ -151,13 +151,6 @@ def process(path: Path, out_dir: Path) -> dict:
     dot_audit = pair_dot_audit(hx, hz)
     result = {
         "instance": name,
-        "source_cpm": str(path),
-        "matrix_files": {
-            "Hx_rows_json": str(instance_dir / "Hx_rows.json"),
-            "Hz_rows_json": str(instance_dir / "Hz_rows.json"),
-            "Hx_matrix_market": str(instance_dir / "Hx.mtx"),
-            "Hz_matrix_market": str(instance_dir / "Hz.mtx"),
-        },
         "parameters": {
             "P": p,
             "L": ell,

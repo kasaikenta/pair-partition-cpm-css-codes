@@ -53,9 +53,9 @@ def run_root(args, root: int):
     try:
         subprocess.run(cmd, check=True, timeout=args.timeout_per_root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         data = load_json(out)
-        return {"root": root, "path": str(out), "timeout": False, **data}
+        return {"root": root, "timeout": False, **data}
     except subprocess.TimeoutExpired:
-        return {"root": root, "path": str(out), "timeout": True, "complete": False, "found": False}
+        return {"root": root, "timeout": True, "complete": False, "found": False}
 
 
 def aggregate(args, results, root_count: int):
@@ -77,7 +77,6 @@ def aggregate(args, results, root_count: int):
         and sorted(complete_roots) == list(range(args.root_start, args.root_end or root_count))
     )
     return {
-        "input": str(args.input),
         "mode": args.mode,
         "side": args.side,
         "max_weight": args.max_weight,
@@ -93,7 +92,6 @@ def aggregate(args, results, root_count: int):
         "root_reports": [
             {
                 "root": item["root"],
-                "path": item["path"],
                 "complete": item.get("complete"),
                 "found": item.get("found"),
                 "timeout": item.get("timeout", False),

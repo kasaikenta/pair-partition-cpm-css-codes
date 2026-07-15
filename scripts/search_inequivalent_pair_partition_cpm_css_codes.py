@@ -942,6 +942,22 @@ def run_distance(cpm_path: Path, out_dir: Path, target: dict, threads: int, time
     return reports
 
 
+def compact_distance_report(report: dict | None) -> dict | None:
+    if not report:
+        return report
+    compact = {}
+    for key, value in report.items():
+        if key in {"X", "Z"} and isinstance(value, dict):
+            compact[key] = {
+                k: v
+                for k, v in value.items()
+                if k not in {"path", "upper_path"}
+            }
+        elif key not in {"path", "upper_path"}:
+            compact[key] = value
+    return compact
+
+
 def reference_invariant(reference, target: dict):
     p = target["P"]
     n = target["n"]
@@ -1099,10 +1115,6 @@ def search_subgroup_instance(name: str, args):
                 continue
         record = {
             "instance": name,
-            "pairing_source": "subgroup",
-            "source": source,
-            "label_meta": label_meta,
-            "nonzero_representative_transform": nonzero_transform,
             "M": m,
             "E": e,
             "D": d_arr,
@@ -1114,47 +1126,31 @@ def search_subgroup_instance(name: str, args):
                 "g": target["g"],
                 "n": target["n"],
                 "k": target["k"],
-                "target_d": target["d"],
+                "d": target["d"],
             },
             "checks": checks,
-            "reference_invariant": {
-                "Hx_check_intersection_triangles": ref_inv[0],
-                "Hz_check_intersection_triangles": ref_inv[1],
-                "Hx_check_intersection_wl_hash": ref_inv[2],
-                "Hz_check_intersection_wl_hash": ref_inv[3],
-                "combined_css_graph_wl_hash": reference_graph_hash,
-            },
-            "candidate_invariant": {
-                "Hx_check_intersection_triangles": invariant[0],
-                "Hz_check_intersection_triangles": invariant[1],
-                "Hx_check_intersection_wl_hash": invariant[2],
-                "Hz_check_intersection_wl_hash": invariant[3],
-                "combined_css_graph_wl_hash": candidate_graph_hash,
-            },
             "non_permutation_equivalence_certificate": (
                 f"{non_equivalence_method}.  The recorded quantity is invariant "
                 "under row permutations of X checks, row permutations of Z checks, "
                 "and common column permutations."
             ),
-            "distance_verification": distance,
+            "distance_verification": compact_distance_report(distance),
         }
         write_json(candidate_dir / "candidate.json", record)
         return {
             "instance": name,
             "found": True,
-            "candidate": str(candidate_dir / "candidate.json"),
+            "candidate_index": accepted,
             "samples_tried": sample + 1,
             "elapsed_sec": time.time() - t0,
-            "rejection_stats": dict(rejection_stats),
             "checks": checks,
-            "distance_verification": distance,
+            "distance_verification": compact_distance_report(distance),
         }
     return {
         "instance": name,
         "found": False,
         "samples_tried": args.samples,
         "elapsed_sec": time.time() - t0,
-        "rejection_stats": dict(rejection_stats),
     }
 
 
@@ -1330,7 +1326,6 @@ def search_instance(name: str, args):
             "M": m,
             "E": e,
             "D": d_arr,
-            "nonzero_representative_transform": nonzero_transform,
             "parameters": {
                 "M_rows": target["M_rows"],
                 "J": j,
@@ -1339,52 +1334,31 @@ def search_instance(name: str, args):
                 "g": target["g"],
                 "n": target["n"],
                 "k": target["k"],
-                "target_d": target["d"],
+                "d": target["d"],
             },
             "checks": checks,
-            "reference_invariant": {
-                "Hx_check_intersection_triangles": reference_invariant[0],
-                "Hz_check_intersection_triangles": reference_invariant[1],
-                "Hx_check_intersection_wl_hash": reference_invariant[2],
-                "Hz_check_intersection_wl_hash": reference_invariant[3],
-                "combined_css_graph_wl_hash": reference_graph_hash,
-            },
-            "candidate_invariant": {
-                "Hx_check_intersection_triangles": invariant[0],
-                "Hz_check_intersection_triangles": invariant[1],
-                "Hx_check_intersection_wl_hash": invariant[2],
-                "Hz_check_intersection_wl_hash": invariant[3],
-                "combined_css_graph_wl_hash": candidate_graph_hash,
-            },
             "non_permutation_equivalence_certificate": (
                 f"{non_equivalence_method}.  The recorded quantity is invariant "
                 "under row permutations of X checks, row permutations of Z checks, "
                 "and common column permutations."
             ),
-            "distance_verification": distance,
+            "distance_verification": compact_distance_report(distance),
         }
         write_json(candidate_dir / "candidate.json", record)
         return {
             "instance": name,
             "found": True,
-            "candidate": str(candidate_dir / "candidate.json"),
+            "candidate_index": accepted,
             "samples_tried": tried,
             "elapsed_sec": time.time() - t0,
-            "rejection_stats": dict(rejection_stats),
             "checks": checks,
-            "distance_verification": distance,
+            "distance_verification": compact_distance_report(distance),
         }
     return {
         "instance": name,
         "found": False,
         "samples_tried": tried,
         "elapsed_sec": time.time() - t0,
-        "nullity": len(basis),
-        "rank_equations": len(pivots),
-        "projected_nonzero_forms": len(projected_forms),
-        "projected_forced_zero_forms": projected_forced,
-        "projected_raw_counts": projected_raw_counts,
-        "rejection_stats": dict(rejection_stats),
     }
 
 
@@ -1512,7 +1486,7 @@ def main():
         if item["found"]:
             ch = item["checks"]
             print(
-                f"{name}: found {item['candidate']} "
+                f"{name}: found candidate_{item['candidate_index']:04d} "
                 f"k={ch['k']} girth=({ch['girth_Hx']},{ch['girth_Hz']}) "
                 f"check-triangles=({ch['Hx_check_intersection_triangles']},{ch['Hz_check_intersection_triangles']})"
             )
