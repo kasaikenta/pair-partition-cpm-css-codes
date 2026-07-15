@@ -1,6 +1,6 @@
 {
   "branch_shards": 8,
-  "candidate": "/Users/koki/study/from_allone/col4_girth6/r16_[[848,430,18]]/array.json",
+  "candidate": "qc_848_430_18",
   "candidate_sha256": "f472c9382082db18e0fdc2f010b803cd51e9b2d54bd6c08a0b7ef1d1b562811f",
   "certifies_css_distance_at_least": 17,
   "complete": true,
