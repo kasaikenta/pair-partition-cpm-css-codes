@@ -1,0 +1,43 @@
+{
+  "schema": "cpm-distance-certificate-v1",
+  "instance": "qc_472_122_14",
+  "mode": "css",
+  "side": "X",
+  "n": 472,
+  "P": 59,
+  "base_columns": 8,
+  "check_rows": 177,
+  "stabilizer_rows": 177,
+  "max_weight": 12,
+  "effective_max_weight": 12,
+  "kernel_even_weight": true,
+  "qc_root_reduction": true,
+  "root_start": 0,
+  "root_end": 8,
+  "completed_roots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "complete": true,
+  "found": false,
+  "witness": null,
+  "stats": {
+    "states": 1182673,
+    "branches": 1182665,
+    "forced": 0,
+    "weight_prunes": 162,
+    "lower_bound_prunes": 1001889,
+    "infeasible_prunes": 425,
+    "kernel_circuits": 23,
+    "stabilizer_circuits": 23
+  },
+  "elapsed_sec": 0.217359,
+  "source_candidate_id": "qc_472_122_14",
+  "prepublication_search_candidate_id": "qc_472_l8_p59_candidate_0020"
+}

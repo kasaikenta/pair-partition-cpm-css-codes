@@ -1,0 +1,49 @@
+name: smoke
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Construct bundled paper instances
+        run: python3 scripts/construct_pair_partition_cpm_css_codes.py
+
+      - name: Build and test C++ distance verifier
+        run: make -C software/cpm_distance test
+
+      - name: Verify public CPM distance records
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          records = sorted(Path("data/distance_records").glob("qc_*/*.json"))
+          for record in records:
+              data = json.loads(record.read_text())
+              if data.get("schema") != "cpm-distance-certificate-v1":
+                  continue
+              name = data["instance"]
+              cpm = Path("output/constructed_instances") / name / f"{name}.cpm"
+              subprocess.run(
+                  [
+                      "python3",
+                      "software/cpm_distance/verify_certificate.py",
+                      "--input",
+                      str(cpm),
+                      "--certificate",
+                      str(record),
+                  ],
+                  check=True,
+              )
+          PY

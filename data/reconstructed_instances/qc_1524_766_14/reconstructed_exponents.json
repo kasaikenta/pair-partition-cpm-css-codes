@@ -244,69 +244,69 @@
   ],
   "E": [
     [
-      2,
+      44,
       3,
-      4,
-      5,
-      7,
-      7,
+      46,
+      47,
+      56,
+      56,
       8,
-      9,
+      51,
       10,
-      11,
-      12,
+      60,
+      61,
       13
     ],
     [
-      5,
+      19,
       7,
       59,
       81,
-      57,
+      78,
       116,
       69,
       94,
-      56,
+      77,
       19,
-      65,
+      79,
       121
     ],
     [
       8,
-      113,
-      63,
-      38,
-      1,
-      80,
-      111,
+      85,
+      70,
+      45,
+      8,
+      52,
+      118,
       116,
       91,
-      24,
-      111,
+      123,
+      83,
       80
     ]
   ],
   "D": [
     [
-      3,
-      11,
-      32,
-      54,
-      57,
-      56,
-      9,
-      92,
+      59,
+      117,
+      39,
+      61,
+      106,
+      70,
+      23,
+      7,
       60,
-      19,
-      40,
+      47,
+      54,
       96
     ],
     [
-      6,
+      126,
       3,
       61,
       62,
-      94,
+      101,
       97,
       8,
       96,
@@ -338,6 +338,63 @@
     "g": 6,
     "n": 1524,
     "k": 766,
+    "instance": "qc_1524_766_14",
     "d": 14
-  }
+  },
+  "checks": {
+    "css_orthogonal": true,
+    "Hx_no_4cycles": true,
+    "Hz_no_4cycles": true,
+    "Hx_row_weight_histogram": {
+      "12": 381
+    },
+    "Hz_row_weight_histogram": {
+      "12": 381
+    },
+    "Hx_column_weight_histogram": {
+      "3": 1524
+    },
+    "Hz_column_weight_histogram": {
+      "3": 1524
+    },
+    "girth_Hx": 6,
+    "girth_Hz": 6,
+    "rank_Hx": 379,
+    "rank_Hz": 379,
+    "k": 766,
+    "Hx_check_intersection_triangles": 2921,
+    "Hz_check_intersection_triangles": 2794
+  },
+  "reference_invariant": {
+    "Hx_check_intersection_triangles": 1905,
+    "Hz_check_intersection_triangles": 2286,
+    "combined_css_graph_wl_hash": "d92d25616beaff6158a30e3f44f83904"
+  },
+  "candidate_invariant": {
+    "Hx_check_intersection_triangles": 2921,
+    "Hz_check_intersection_triangles": 2794,
+    "combined_css_graph_wl_hash": null
+  },
+  "non_permutation_equivalence_certificate": "check-intersection triangle count differs.  The recorded quantity is invariant under row permutations of X checks, row permutations of Z checks, and common column permutations.",
+  "distance_verification": {
+    "X": {
+      "complete": true,
+      "found": false,
+      "path": "output/inequivalent_pair_partition_search_distance/qc_1524_766_14/candidate_0024/distance_X_lt14.json",
+      "upper_found": true,
+      "upper_weight": 14,
+      "upper_path": "output/inequivalent_pair_partition_search_distance/qc_1524_766_14/candidate_0024/distance_X_w14.json"
+    },
+    "Z": {
+      "complete": true,
+      "found": false,
+      "path": "output/inequivalent_pair_partition_search_distance/qc_1524_766_14/candidate_0024/distance_Z_lt14.json",
+      "upper_found": true,
+      "upper_weight": 14,
+      "upper_path": "output/inequivalent_pair_partition_search_distance/qc_1524_766_14/candidate_0024/distance_Z_w14.json"
+    },
+    "certifies_lower_bound": true,
+    "certifies_exact_distance": true
+  },
+  "source_candidate_id": "qc_1524_766_14"
 }

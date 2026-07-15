@@ -25,6 +25,12 @@ The construction data are also summarized at:
 
 - `data/reconstructed_instances/`: pair-partition arrays and CPM exponent
   arrays for the finite instances discussed in the paper.
+- `data/distance_records/`: exhaustive-search records and explicit witness
+  records used for the reported distances.
+- `data/forbidden/`: retained forbidden relative-pattern banks used as search
+  prefilters.  These are not distance certificates.
+- `data/manifest-sha256.txt`: SHA-256 checksums for the public construction,
+  distance-record, and retained forbidden-bank files.
 - `scripts/construct_pair_partition_cpm_css_codes.py`: builds `H_X` and `H_Z`
   from `(M_ij)`, `(e_jl)`, and `(d_jl)`, and checks the construction
   conditions.
@@ -33,6 +39,8 @@ The construction data are also summarized at:
   them for rank, girth, and graph invariants.
 - `software/cpm_distance/`: C++ low-weight search used to certify CSS distance
   lower bounds and to find non-stabilizer representatives.
+- `LICENSE`: MIT license for the software and associated data files in this
+  repository.
 
 ## Setup
 
@@ -49,6 +57,11 @@ Build the optional C++ distance verifier:
 ```sh
 make -C software/cpm_distance
 ```
+
+The GitHub Actions smoke workflow reconstructs the bundled paper instances,
+builds the C++ verifier, runs its small exhaustive tests, and checks every
+schema-compatible public distance record against the reconstructed `.cpm`
+input.  It does not rerun the large lower-bound searches.
 
 ## Construct the Bundled Instances
 
@@ -81,7 +94,8 @@ requires a separate complete low-weight search; see `software/cpm_distance/`.
 
 | instance | [[n,k,d]] | girth | (J,L) | P |
 | --- | ---: | ---: | ---: | ---: |
-| `qc_424_110_12` | `[[424,110,12]]` | 6 | (3,8) | 53 |
+| `qc_472_122_14` | `[[472,122,14]]` | 6 | (3,8) | 59 |
+| `qc_488_126_14` | `[[488,126,14]]` | 6 | (3,8) | 61 |
 | `qc_530_216_12` | `[[530,216,12]]` | 6 | (3,10) | 53 |
 | `qc_590_240_12` | `[[590,240,12]]` | 6 | (3,10) | 59 |
 | `qc_1524_766_14` | `[[1524,766,14]]` | 6 | (3,12) | 127 |
@@ -93,3 +107,27 @@ requires a separate complete low-weight search; see `software/cpm_distance/`.
 The values of `d` are the distances reported in the accompanying paper.  The
 construction script checks the matrix construction data; the distance verifier
 is provided separately so that distance searches can be rerun when needed.
+
+Distance records for the paper instances are under `data/distance_records/`.
+For the column-weight-three instances, the `distance_{X,Z}_lower.json` files
+are exhaustive-search records and the `distance_{X,Z}_witness.json` files give
+explicit non-stabilizer zero-syndrome representatives.  For the
+column-weight-four instances, the corresponding summary, lower-bound, and
+witness records are stored in the same directory.
+
+The retained forbidden-pattern bank currently included in this repository is
+`data/forbidden/qc_848_430_18_forbidden_patterns.json`, with 27 recorded
+patterns for `qc_848_430_18` (one of weight 14 and 26 of weight 16).  These
+patterns are search prefilters mined from rejected or neighboring candidates;
+they are not used as distance certificates for the published matrix.  The
+search-pattern banks for the other bundled paper instances were not retained,
+so their bank contents are unknown.  Absence of a retained bank should not be
+interpreted as a zero-pattern bank.
+
+The legacy instance `qc_424_110_12` is kept in
+`data/reconstructed_instances/qc_424_110_12/` for reproducibility, but it is
+not part of Table 1 of the accompanying paper.
+
+## License
+
+This repository is released under the MIT License; see `LICENSE`.

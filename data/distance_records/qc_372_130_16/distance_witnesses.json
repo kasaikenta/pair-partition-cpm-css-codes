@@ -1,0 +1,57 @@
+{
+  "all_witnesses_verified": true,
+  "candidate_sha256": "eb6a698255dbee59d56bf8a00c2817cdf2e2549e8d7e3d263c3176f8d5ad6e03",
+  "weight": 16,
+  "witnesses": {
+    "X": {
+      "support": [
+        0,
+        7,
+        32,
+        53,
+        80,
+        132,
+        149,
+        185,
+        186,
+        220,
+        226,
+        274,
+        291,
+        315,
+        328,
+        340
+      ],
+      "verification": {
+        "in_boundary_rowspace": false,
+        "kernel_syndrome_weight": 0,
+        "valid_nonboundary_kernel_vector": true
+      }
+    },
+    "Z": {
+      "support": [
+        0,
+        1,
+        48,
+        49,
+        65,
+        70,
+        201,
+        202,
+        206,
+        211,
+        307,
+        309,
+        321,
+        323,
+        343,
+        347
+      ],
+      "verification": {
+        "in_boundary_rowspace": false,
+        "kernel_syndrome_weight": 0,
+        "valid_nonboundary_kernel_vector": true
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "cpm-distance-certificate-v1",
+  "instance": "qc_3122_1788_16",
+  "mode": "css",
+  "side": "X",
+  "n": 3122,
+  "P": 223,
+  "base_columns": 14,
+  "check_rows": 669,
+  "stabilizer_rows": 669,
+  "max_weight": 15,
+  "effective_max_weight": 14,
+  "kernel_even_weight": true,
+  "qc_root_reduction": true,
+  "root_start": 0,
+  "root_end": 14,
+  "completed_roots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "complete": true,
+  "found": false,
+  "witness": null,
+  "stats": {
+    "states": 557707362,
+    "branches": 557707348,
+    "forced": 0,
+    "weight_prunes": 720,
+    "lower_bound_prunes": 513615034,
+    "infeasible_prunes": 37205,
+    "kernel_circuits": 29,
+    "stabilizer_circuits": 29
+  },
+  "elapsed_sec": 281.88530000000003,
+  "source_certificates": [
+    "qc_3122_1788_16_X_w15_r0_5.json",
+    "qc_3122_1788_16_X_w15_r5_10.json",
+    "qc_3122_1788_16_X_w15_r10_14.json"
+  ]
+}

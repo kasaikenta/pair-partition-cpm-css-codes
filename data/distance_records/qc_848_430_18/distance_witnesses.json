@@ -1,0 +1,162 @@
+{
+  "candidate": "4x16 all-one CPM lift at p=53",
+  "candidate_sha256": "f472c9382082db18e0fdc2f010b803cd51e9b2d54bd6c08a0b7ef1d1b562811f",
+  "cycle_length_convention": "The value 18 is qubit weight, not Tanner-cycle length.",
+  "discovery": {
+    "backend": "exact native connected-kernel DFS",
+    "max_weight": 18,
+    "representation_changes": "row-family permutations, cyclic row-index shifts, and a slot permutation; the reported support was mapped back to the saved matrices",
+    "seed": 2026071404,
+    "states_before_witness": 2882221,
+    "wall_time_sec": 1.288351958
+  },
+  "lower_bound_dependency": {
+    "candidate_sha256_in_report": "f472c9382082db18e0fdc2f010b803cd51e9b2d54bd6c08a0b7ef1d1b562811f",
+    "report": "distance_through16.json",
+    "report_sha256": "b39f3c59a52f83c71ea3163ffc8a0c9bedf15a3da94e131bd219bfdb4b73c2ff"
+  },
+  "matrix_sha256": {
+    "Hx_rows.json": "8b6f78b95669f25205b896589e47b6ea2d47116ca5d7881d7d2b5adce075f906",
+    "Hz_rows.json": "5c429abbc98ab9cf7458c5ce4a8ea774b64557063bff4a9fcdd308889a6f397c"
+  },
+  "schema_version": 1,
+  "verification": {
+    "all_checks_passed": true,
+    "boundary_matrix": "Hx_rows.json",
+    "cyclic_translation_orbit_size": 53,
+    "in_boundary_rowspace": false,
+    "kernel_check_degree_histogram": {
+      "0": 176,
+      "2": 36
+    },
+    "kernel_matrix": "Hz_rows.json",
+    "kernel_syndrome_weight": 0,
+    "rank_boundary": 209,
+    "rank_boundary_with_witness": 210,
+    "structure": {
+      "block_occupancies": {
+        "0": 1,
+        "1": 2,
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "14": 2,
+        "15": 2,
+        "3": 2,
+        "5": 2,
+        "7": 2,
+        "9": 2
+      },
+      "connected_components": 1,
+      "elementary_kernel_support": true,
+      "induced_tanner_cycle_rank": 19,
+      "induced_tanner_edges": 72,
+      "odd_block_slots": [
+        0,
+        11,
+        12,
+        13
+      ],
+      "used_kernel_checks": 36
+    },
+    "valid_nonboundary_kernel_vector": true
+  },
+  "witness": {
+    "logical_side": "X",
+    "support": [
+      5,
+      15,
+      99,
+      109,
+      110,
+      158,
+      201,
+      273,
+      339,
+      407,
+      460,
+      465,
+      475,
+      583,
+      661,
+      671,
+      681,
+      832
+    ],
+    "support_lift_slot": [
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        21,
+        3
+      ],
+      [
+        25,
+        7
+      ],
+      [
+        28,
+        12
+      ],
+      [
+        29,
+        1
+      ],
+      [
+        29,
+        11
+      ],
+      [
+        36,
+        7
+      ],
+      [
+        41,
+        5
+      ],
+      [
+        41,
+        15
+      ],
+      [
+        42,
+        9
+      ],
+      [
+        52,
+        0
+      ]
+    ],
+    "weight": 18
+  }
+}

@@ -1,41 +1,469 @@
 {
   "instance": "qc_3122_1788_16",
+  "pairing_source": "subgroup",
+  "source": {
+    "M": [
+      [
+        [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            3,
+            13
+          ]
+        ],
+        [
+          [
+            1,
+            12
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            0,
+            10
+          ]
+        ],
+        [
+          [
+            5,
+            8
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            3,
+            7
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            4,
+            7
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            5,
+            13
+          ]
+        ],
+        [
+          [
+            4,
+            12
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            2,
+            11
+          ]
+        ],
+        [
+          [
+            5,
+            7
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            4,
+            8
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            6,
+            9
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            2,
+            11
+          ]
+        ],
+        [
+          [
+            3,
+            13
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            0,
+            11
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        [
+          [
+            6,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            0,
+            10
+          ]
+        ]
+      ]
+    ],
+    "source_q": 29,
+    "subgroup": [
+      1,
+      7,
+      16,
+      20,
+      23,
+      24,
+      25
+    ],
+    "X_points": [
+      [
+        0,
+        0
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        19,
+        24
+      ]
+    ],
+    "Z_points": [
+      [
+        26,
+        15
+      ],
+      [
+        25,
+        23
+      ],
+      [
+        17,
+        21
+      ]
+    ],
+    "source_E": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        20,
+        25,
+        24,
+        16,
+        23,
+        1,
+        13,
+        4,
+        5,
+        28,
+        9,
+        22,
+        6
+      ],
+      [
+        19,
+        17,
+        14,
+        3,
+        2,
+        21,
+        11,
+        24,
+        23,
+        7,
+        16,
+        1,
+        25,
+        20
+      ]
+    ],
+    "source_D": [
+      [
+        26,
+        8,
+        10,
+        27,
+        18,
+        15,
+        12,
+        15,
+        18,
+        8,
+        10,
+        26,
+        12,
+        27
+      ],
+      [
+        25,
+        1,
+        23,
+        7,
+        24,
+        20,
+        16,
+        23,
+        16,
+        20,
+        25,
+        7,
+        1,
+        24
+      ],
+      [
+        17,
+        3,
+        11,
+        21,
+        14,
+        2,
+        19,
+        21,
+        2,
+        17,
+        14,
+        19,
+        11,
+        3
+      ]
+    ]
+  },
+  "label_meta": {
+    "label_method": "projected local-search nullspace sample",
+    "rank_equations": 53,
+    "nullity": 31,
+    "projected_nonzero_forms": 301,
+    "projected_forced_zero_forms": 0,
+    "projected_raw_counts": {
+      "same_side_4cycle": 546,
+      "mixed_distinctness": 189
+    }
+  },
+  "nonzero_representative_transform": {
+    "tau": [
+      160,
+      44,
+      17,
+      168,
+      172,
+      56,
+      204,
+      6,
+      27,
+      78,
+      29,
+      185,
+      200,
+      2
+    ],
+    "alpha": [
+      155,
+      91,
+      8
+    ],
+    "beta": [
+      88,
+      92,
+      142
+    ]
+  },
   "M": [
     [
       [
         [
           0,
-          5
-        ],
-        [
-          1,
-          2
-        ],
-        [
-          3,
-          9
-        ],
-        [
-          4,
-          7
-        ],
-        [
-          6,
-          10
-        ],
-        [
-          8,
           11
-        ],
-        [
-          12,
-          13
-        ]
-      ],
-      [
-        [
-          0,
-          4
         ],
         [
           1,
@@ -43,37 +471,67 @@
         ],
         [
           2,
-          3
-        ],
-        [
-          5,
           10
         ],
         [
-          6,
+          3,
+          13
+        ],
+        [
+          4,
           8
         ],
         [
-          7,
-          12
+          5,
+          7
         ],
         [
-          11,
-          13
+          6,
+          12
         ]
       ],
       [
         [
           0,
-          6
+          10
         ],
         [
           1,
-          8
+          12
         ],
         [
           2,
+          7
+        ],
+        [
+          3,
           11
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      [
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          2,
+          12
         ],
         [
           3,
@@ -81,15 +539,15 @@
         ],
         [
           4,
-          12
+          10
         ],
         [
           5,
-          13
+          8
         ],
         [
-          9,
-          10
+          6,
+          11
         ]
       ]
     ],
@@ -97,61 +555,31 @@
       [
         [
           0,
-          8
-        ],
-        [
-          1,
-          7
-        ],
-        [
-          2,
-          13
-        ],
-        [
-          3,
           12
         ],
         [
-          4,
-          9
-        ],
-        [
-          5,
-          6
-        ],
-        [
-          10,
-          11
-        ]
-      ],
-      [
-        [
-          0,
-          2
-        ],
-        [
           1,
           11
         ],
         [
+          2,
+          8
+        ],
+        [
           3,
-          7
+          9
         ],
         [
           4,
-          5
+          7
+        ],
+        [
+          5,
+          13
         ],
         [
           6,
           10
-        ],
-        [
-          8,
-          9
-        ],
-        [
-          12,
-          13
         ]
       ],
       [
@@ -161,7 +589,37 @@
         ],
         [
           1,
-          6
+          7
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      [
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          9
         ],
         [
           2,
@@ -169,7 +627,7 @@
         ],
         [
           3,
-          11
+          13
         ],
         [
           4,
@@ -177,10 +635,10 @@
         ],
         [
           5,
-          9
+          7
         ],
         [
-          7,
+          6,
           12
         ]
       ]
@@ -189,67 +647,37 @@
       [
         [
           0,
-          9
+          13
         ],
         [
           1,
-          6
-        ],
-        [
-          2,
-          8
-        ],
-        [
-          3,
-          4
-        ],
-        [
-          5,
           7
         ],
         [
-          10,
-          12
-        ],
-        [
-          11,
-          13
-        ]
-      ],
-      [
-        [
-          0,
-          12
-        ],
-        [
-          1,
-          5
-        ],
-        [
           2,
-          10
-        ],
-        [
-          3,
           11
         ],
         [
-          4,
+          3,
           8
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          10
         ],
         [
           6,
-          13
-        ],
-        [
-          7,
           9
         ]
       ],
       [
         [
           0,
-          7
+          11
         ],
         [
           1,
@@ -257,125 +685,155 @@
         ],
         [
           2,
-          3
-        ],
-        [
-          4,
-          6
-        ],
-        [
-          5,
           10
         ],
         [
-          8,
+          3,
+          13
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      [
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
           11
         ],
         [
-          12,
+          4,
           13
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          8
         ]
       ]
     ]
   ],
   "E": [
     [
-      2,
-      3,
-      4,
+      206,
       6,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15
-    ],
-    [
-      5,
-      7,
-      91,
-      1,
-      195,
-      58,
-      43,
-      191,
-      176,
-      169,
-      162,
-      119,
-      128,
-      145
-    ],
-    [
-      8,
-      164,
-      171,
-      62,
-      93,
-      68,
-      103,
+      158,
       75,
-      67,
-      214,
-      180,
-      49,
+      162,
+      193,
+      92,
+      197,
+      45,
+      187,
+      202,
+      58,
+      76,
+      128
+    ],
+    [
+      100,
+      28,
+      98,
+      161,
+      197,
+      93,
+      216,
+      55,
+      127,
+      48,
+      4,
+      54,
+      9,
+      151
+    ],
+    [
+      169,
+      39,
+      203,
+      79,
+      211,
+      117,
+      209,
+      109,
+      103,
       68,
-      204
+      161,
+      163,
+      82,
+      119
     ]
   ],
   "D": [
     [
-      3,
-      54,
-      55,
-      204,
-      12,
-      8,
-      216,
-      15,
-      174,
-      209,
-      220,
-      177,
-      108,
-      109
+      14,
+      63,
+      129,
+      134,
+      52,
+      129,
+      162,
+      133,
+      158,
+      21,
+      173,
+      89,
+      146,
+      187
     ],
     [
-      6,
-      192,
+      7,
+      57,
+      45,
+      18,
       92,
-      94,
-      10,
-      96,
-      205,
-      61,
+      92,
+      31,
+      84,
       207,
-      200,
-      101,
-      81,
-      66,
-      83
+      86,
+      3,
+      1,
+      127,
+      58
     ],
     [
-      9,
-      202,
-      182,
-      73,
-      5,
-      141,
-      15,
-      76,
-      209,
-      29,
-      30,
-      191,
-      13,
-      149
+      215,
+      176,
+      78,
+      85,
+      167,
+      22,
+      203,
+      207,
+      97,
+      196,
+      207,
+      169,
+      219,
+      75
     ]
   ],
   "parameters": {
@@ -386,6 +844,71 @@
     "g": 6,
     "n": 3122,
     "k": 1788,
+    "instance": "qc_3122_1788_16",
     "d": 16
-  }
+  },
+  "checks": {
+    "css_orthogonal": true,
+    "Hx_no_4cycles": true,
+    "Hz_no_4cycles": true,
+    "Hx_row_weight_histogram": {
+      "14": 669
+    },
+    "Hz_row_weight_histogram": {
+      "14": 669
+    },
+    "Hx_column_weight_histogram": {
+      "3": 3122
+    },
+    "Hz_column_weight_histogram": {
+      "3": 3122
+    },
+    "girth_Hx": 6,
+    "girth_Hz": 6,
+    "rank_Hx": 667,
+    "rank_Hz": 667,
+    "k": 1788,
+    "Hx_check_intersection_triangles": 5352,
+    "Hz_check_intersection_triangles": 5352
+  },
+  "reference_invariant": {
+    "Hx_check_intersection_triangles": 4683,
+    "Hz_check_intersection_triangles": 5129,
+    "Hx_check_intersection_wl_hash": "e4430cfef787c7996e47198a670e9f04",
+    "Hz_check_intersection_wl_hash": "e4430cfef787c7996e47198a670e9f04",
+    "combined_css_graph_wl_hash": null
+  },
+  "candidate_invariant": {
+    "Hx_check_intersection_triangles": 5352,
+    "Hz_check_intersection_triangles": 5352,
+    "Hx_check_intersection_wl_hash": "e4430cfef787c7996e47198a670e9f04",
+    "Hz_check_intersection_wl_hash": "e4430cfef787c7996e47198a670e9f04",
+    "combined_css_graph_wl_hash": null
+  },
+  "non_permutation_equivalence_certificate": "check-intersection triangle count differs.  The recorded quantity is invariant under row permutations of X checks, row permutations of Z checks, and common column permutations.",
+  "distance_verification": {
+    "X": {
+      "complete": true,
+      "found": false,
+      "max_weight_searched_for_lower_bound": 14,
+      "path": "output/inequivalent_pair_partition_search_final_subgroup4/qc_3122_1788_16/candidate_0009/distance_X_through14.json",
+      "upper_found": true,
+      "upper_weight": 16,
+      "upper_path": "output/inequivalent_pair_partition_search_final_subgroup4/qc_3122_1788_16/candidate_0009/distance_X_w16.json"
+    },
+    "Z": {
+      "complete": true,
+      "found": false,
+      "max_weight_searched_for_lower_bound": 14,
+      "path": "output/inequivalent_pair_partition_search_final_subgroup4/qc_3122_1788_16/candidate_0009/distance_Z_through14.json",
+      "upper_found": true,
+      "upper_weight": 16,
+      "upper_path": "output/inequivalent_pair_partition_search_final_subgroup4/qc_3122_1788_16/candidate_0009/distance_Z_w16.json"
+    },
+    "even_kernel_parity_used": true,
+    "lower_bound_reason": "complete exclusion through weight 14, plus even-weight kernel parity",
+    "certifies_lower_bound": true,
+    "certifies_exact_distance": true
+  },
+  "source_candidate_id": "qc_3122_1788_16"
 }

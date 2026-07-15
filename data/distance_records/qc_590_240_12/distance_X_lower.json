@@ -1,0 +1,23 @@
+{
+  "schema": "cpm-distance-certificate-v1",
+  "instance": "qc_590_240_12",
+  "mode": "css",
+  "side": "X",
+  "n": 590,
+  "P": 59,
+  "base_columns": 10,
+  "check_rows": 177,
+  "stabilizer_rows": 177,
+  "max_weight": 11,
+  "effective_max_weight": 10,
+  "kernel_even_weight": true,
+  "qc_root_reduction": true,
+  "root_start": 0,
+  "root_end": 10,
+  "completed_roots": [0,1,2,3,4,5,6,7,8,9],
+  "complete": true,
+  "found": false,
+  "witness": null,
+  "stats": {"states":527668,"branches":527658,"forced":0,"weight_prunes":268,"lower_bound_prunes":465937,"infeasible_prunes":97,"kernel_circuits":21,"stabilizer_circuits":21},
+  "elapsed_sec": 0.167879
+}
