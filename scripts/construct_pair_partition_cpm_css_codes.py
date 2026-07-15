@@ -29,14 +29,19 @@ def write_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
-def _load_targets() -> dict[str, dict[str, int]]:
+def _load_targets() -> dict[str, dict]:
     summary_path = DEFAULT_INPUT / "summary.json"
     if not summary_path.exists():
         return {}
     targets = {}
     for item in load_json(summary_path):
         name = item["instance"]
-        targets[name] = {key: int(item[key]) for key in ("M_rows", "J", "L", "P", "g", "n", "k", "d")}
+        target = {key: int(item[key]) for key in ("M_rows", "J", "L", "P", "g", "n", "k", "d")}
+        if "exact_distance_known" in item:
+            target["exact_distance_known"] = bool(item["exact_distance_known"])
+        if "distance_lower_bound" in item:
+            target["distance_lower_bound"] = int(item["distance_lower_bound"])
+        targets[name] = target
     return targets
 
 
@@ -196,7 +201,13 @@ def audit_instance(path: Path, out_dir: Path):
     target = data.get("parameters") or TARGETS.get(name)
     if target is None:
         raise ValueError(f"{name}: parameters are missing")
-    target = {key: int(target[key]) for key in ("M_rows", "J", "L", "P", "g", "n", "k", "d")}
+    target = {
+        **{key: int(target[key]) for key in ("M_rows", "J", "L", "P", "g", "n", "k", "d")},
+        **({"exact_distance_known": bool(target["exact_distance_known"])}
+           if "exact_distance_known" in target else {}),
+        **({"distance_lower_bound": int(target["distance_lower_bound"])}
+           if "distance_lower_bound" in target else {}),
+    }
 
     p = target["P"]
     j = target["J"]
@@ -247,6 +258,13 @@ def audit_instance(path: Path, out_dir: Path):
         raise ValueError(f"{name}: one or more construction checks failed")
 
     instance_out = out_dir / name
+    parameters = {**observed, "d": target["d"]}
+    if target.get("exact_distance_known") is False:
+        parameters["exact_distance_known"] = False
+        parameters["distance_lower_bound"] = target.get("distance_lower_bound", target["d"])
+    elif "exact_distance_known" in target:
+        parameters["exact_distance_known"] = True
+
     write_json(
         instance_out / "construction.json",
         {
@@ -254,7 +272,7 @@ def audit_instance(path: Path, out_dir: Path):
             "M": m,
             "E": e,
             "D": d,
-            "parameters": {**observed, "d": target["d"]},
+            "parameters": parameters,
             "checks": checks,
         },
     )
@@ -264,7 +282,7 @@ def audit_instance(path: Path, out_dir: Path):
 
     return {
         "instance": name,
-        **target,
+        **parameters,
         "rank_Hx": rank_hx,
         "rank_Hz": rank_hz,
         "girth_Hx": girth_hx,
@@ -279,9 +297,14 @@ def write_readme(out_dir: Path, summary) -> None:
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for item in summary:
+        distance_label = (
+            f">={item['distance_lower_bound']}"
+            if item.get("exact_distance_known") is False
+            else str(item["d"])
+        )
         rows.append(
             f"| {item['instance']} | {item['M_rows']}x{item['M_rows']} | {item['J']} | "
-            f"{item['L']} | {item['P']} | {item['g']} | {item['n']} | {item['k']} | {item['d']} |"
+            f"{item['L']} | {item['P']} | {item['g']} | {item['n']} | {item['k']} | {distance_label} |"
         )
     text = "\n".join(
         [
@@ -313,10 +336,16 @@ def main():
     write_json(args.output / "summary.json", summary)
     write_readme(args.output, summary)
     for item in summary:
+        distance_label = (
+            f">={item['distance_lower_bound']}"
+            if item.get("exact_distance_known") is False
+            else str(item["d"])
+        )
+        distance_text = f"d{distance_label}" if distance_label.startswith(">=") else f"d={distance_label}"
         print(
             f"{item['instance']}: M={item['M_rows']}x{item['M_rows']} "
             f"J={item['J']} L={item['L']} P={item['P']} g={item['g']} "
-            f"n={item['n']} k={item['k']} d={item['d']}"
+            f"n={item['n']} k={item['k']} {distance_text}"
         )
 
 

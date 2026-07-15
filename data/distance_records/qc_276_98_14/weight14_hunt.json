@@ -1,6 +1,5 @@
 {
-  "candidate": "../array.json",
-  "candidate_sha256": "7642848d9e21d9b423b2fdbc7ca5a3c1dd0a8e21aabc7543e38b185c7e84a8e9",
+  "candidate": "prepublication_search_candidate",
   "logical_found": true,
   "logical_side_request": "both",
   "max_weight": 14,
@@ -410,5 +409,13 @@
       "trial": 15
     }
   ],
-  "scope": "Witness hunt only. A run without a witness is not a lower-bound certificate."
+  "scope": "Witness hunt only. A run without a witness is not a lower-bound certificate.",
+  "prepublication_candidate_sha256": "7642848d9e21d9b423b2fdbc7ca5a3c1dd0a8e21aabc7543e38b185c7e84a8e9",
+  "public_cpm_sha256": "f1a7f03a0c77ece3e5707ec84744283c400caec5be1eba5888e87e76c7600e84",
+  "fixed_public_verification_records": [
+    "distance_X_lower.json",
+    "distance_Z_lower.json",
+    "distance_X_witness.json",
+    "distance_Z_witness.json"
+  ]
 }

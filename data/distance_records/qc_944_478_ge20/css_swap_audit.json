@@ -76,5 +76,6 @@
     "hz_maps_exactly_to_hx_rows": true,
     "expanded_hx_row_count": 236,
     "expanded_hz_row_count": 236
-  }
+  },
+  "public_cpm_sha256": "fb8c8ca93bb3925836d98d1c96a047d66b2493a515561cb8924d2b47b50272e3"
 }

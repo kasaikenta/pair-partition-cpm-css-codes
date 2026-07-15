@@ -1,7 +1,6 @@
 {
   "branch_shards": 32,
-  "candidate": "[local path removed]",
-  "candidate_sha256": "de35e12e8dca5bc0e851a5edad3244004ff9ae80fae1154e617c48257b33e1f5",
+  "candidate": "prepublication_search_candidate",
   "certifies_css_distance_at_least": 18,
   "complete": true,
   "max_weight_searched": 16,
@@ -86,5 +85,12 @@
       }
     }
   },
-  "wall_elapsed_sec": 430.06370733398944
+  "wall_elapsed_sec": 430.06370733398944,
+  "prepublication_candidate_sha256": "de35e12e8dca5bc0e851a5edad3244004ff9ae80fae1154e617c48257b33e1f5",
+  "public_cpm_sha256": "9ec338dd506663a1904c9fe83102552b0857fa31b9051518da68356b6b0df4f4",
+  "fixed_public_verification_records": [
+    "distance_X_lower.json",
+    "distance_Z_lower.json",
+    "distance_X_witness.json"
+  ]
 }

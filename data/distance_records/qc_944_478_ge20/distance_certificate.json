@@ -26,5 +26,6 @@
   "upper_bound": {
     "known": false,
     "note": "Time-limited randomized searches found no logical witness through requested maximum weights 20, 22, and 24; this is not an exact exclusion above weight 18."
-  }
+  },
+  "public_cpm_sha256": "fb8c8ca93bb3925836d98d1c96a047d66b2493a515561cb8924d2b47b50272e3"
 }

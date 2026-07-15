@@ -88,11 +88,9 @@ def main():
         checks, stabilizers = hx, hz
     assert cert["check_rows"] == len(checks)
     assert cert["stabilizer_rows"] == len(stabilizers)
-    degree = [0] * (p * ell)
-    for row in checks:
-        for q in row:
-            degree[q] += 1
-    even_kernel = all(d % 2 == 1 for d in degree)
+    check_bits = row_bits(checks)
+    all_one = (1 << (p * ell)) - 1
+    even_kernel = in_span(all_one, gf2_basis(check_bits))
     assert cert.get("kernel_even_weight", False) == even_kernel
     expected_limit = cert["max_weight"] - (
         1 if even_kernel and cert["max_weight"] % 2 else 0)
@@ -104,7 +102,7 @@ def main():
         assert cert["witness"]["weight"] == len(support)
         assert len(support) <= cert["max_weight"]
         x = sum(1 << q for q in support)
-        for row in row_bits(checks):
+        for row in check_bits:
             assert popcount(x & row) % 2 == 0, "nonzero syndrome"
         if stabilizers:
             assert not in_span(x, gf2_basis(row_bits(stabilizers))), \

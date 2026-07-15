@@ -1,7 +1,6 @@
 {
   "schema_version": 1,
-  "candidate": "[local path removed]",
-  "candidate_sha256": "34b4da2734d63ce6094256727640d47bbdbd3d9ac4edcd4648a66df315592272",
+  "candidate": "prepublication_search_candidate",
   "p": 41,
   "r": 14,
   "qc_equivalences_x_to_z_checked": 1,
@@ -72,5 +71,12 @@
     "hz_maps_exactly_to_hx_rows": true,
     "expanded_hx_row_count": 164,
     "expanded_hz_row_count": 164
-  }
+  },
+  "prepublication_candidate_sha256": "34b4da2734d63ce6094256727640d47bbdbd3d9ac4edcd4648a66df315592272",
+  "public_cpm_sha256": "9ec338dd506663a1904c9fe83102552b0857fa31b9051518da68356b6b0df4f4",
+  "fixed_public_verification_records": [
+    "distance_X_lower.json",
+    "distance_Z_lower.json",
+    "distance_X_witness.json"
+  ]
 }

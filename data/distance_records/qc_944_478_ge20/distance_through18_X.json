@@ -53,5 +53,6 @@
       }
     }
   },
-  "wall_elapsed_sec": 3118.1258977500256
+  "wall_elapsed_sec": 3118.1258977500256,
+  "public_cpm_sha256": "fb8c8ca93bb3925836d98d1c96a047d66b2493a515561cb8924d2b47b50272e3"
 }
