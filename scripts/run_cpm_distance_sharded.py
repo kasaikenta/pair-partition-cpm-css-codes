@@ -89,16 +89,6 @@ def aggregate(args, results, root_count: int):
         "completed_roots": complete_roots,
         "timeout_roots": timeouts,
         "witness": witness,
-        "root_reports": [
-            {
-                "root": item["root"],
-                "complete": item.get("complete"),
-                "found": item.get("found"),
-                "timeout": item.get("timeout", False),
-                "witness_weight": (item.get("witness") or {}).get("weight"),
-            }
-            for item in results
-        ],
     }
 
 
@@ -147,7 +137,7 @@ def main():
     summary = aggregate(args, results, root_count)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"complete": summary["complete"], "found": summary["found"], "output": str(args.output)}))
+    print(json.dumps({"complete": summary["complete"], "found": summary["found"]}))
 
 
 if __name__ == "__main__":

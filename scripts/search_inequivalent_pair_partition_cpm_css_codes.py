@@ -19,7 +19,6 @@ import math
 import random
 import subprocess
 import sys
-import time
 from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -877,7 +876,7 @@ def run_distance(cpm_path: Path, out_dir: Path, target: dict, threads: int, time
         try:
             subprocess.run(cmd, check=True, timeout=timeout, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         except subprocess.TimeoutExpired:
-            reports[side] = {"complete": False, "timeout": True, "path": str(lower_path)}
+            reports[side] = {"complete": False, "timeout": True}
             reports["stopped_after_lower_timeout"] = True
             lower_failed = True
             break
@@ -886,7 +885,6 @@ def run_distance(cpm_path: Path, out_dir: Path, target: dict, threads: int, time
             "complete": data.get("complete"),
             "found": data.get("found"),
             "max_weight_searched_for_lower_bound": lower_weight,
-            "path": str(lower_path),
         }
         if data.get("found"):
             reports[side]["upper_skipped"] = "lower-bound search already found a smaller non-stabilizer vector"
@@ -929,12 +927,10 @@ def run_distance(cpm_path: Path, out_dir: Path, target: dict, threads: int, time
         except subprocess.TimeoutExpired:
             reports[side]["upper_complete"] = False
             reports[side]["upper_timeout"] = True
-            reports[side]["upper_path"] = str(upper_path)
             continue
         upper = load_json(upper_path)
         reports[side]["upper_found"] = upper.get("found")
         reports[side]["upper_weight"] = (upper.get("witness") or {}).get("weight")
-        reports[side]["upper_path"] = str(upper_path)
     reports["certifies_exact_distance"] = reports["certifies_lower_bound"] and all(
         reports.get(side, {}).get("upper_found") and reports.get(side, {}).get("upper_weight") == d
         for side in ("X", "Z")
@@ -943,19 +939,7 @@ def run_distance(cpm_path: Path, out_dir: Path, target: dict, threads: int, time
 
 
 def compact_distance_report(report: dict | None) -> dict | None:
-    if not report:
-        return report
-    compact = {}
-    for key, value in report.items():
-        if key in {"X", "Z"} and isinstance(value, dict):
-            compact[key] = {
-                k: v
-                for k, v in value.items()
-                if k not in {"path", "upper_path"}
-            }
-        elif key not in {"path", "upper_path"}:
-            compact[key] = value
-    return compact
+    return report
 
 
 def reference_invariant(reference, target: dict):
@@ -1035,30 +1019,23 @@ def search_subgroup_instance(name: str, args):
     out_dir = args.output / name
     out_dir.mkdir(parents=True, exist_ok=True)
     q = SUBGROUP_SOURCE_MODULUS[name]
-    rejection_stats = Counter()
-    t0 = time.time()
     accepted = 0
     forbidden_patterns = load_forbidden_patterns(args.forbidden_patterns, name)
     for sample in range(args.samples):
         try:
             source = generate_subgroup_pairing_source(j, l, q, rng)
             m = validate_pair_partitions(source["M"], j, l)
-            vector, label_meta = sample_label_vector_for_m(m, target, rng, args, source)
+            vector, _ = sample_label_vector_for_m(m, target, rng, args, source)
             e, d_arr = vector_to_exponents(vector, j, l)
-            nonzero_transform = None
             if args.make_nonzero_representative:
-                e, d_arr, nonzero_transform = make_nonzero_representative(e, d_arr, p, rng)
+                e, d_arr, _ = make_nonzero_representative(e, d_arr, p, rng)
             matched_forbidden = matching_forbidden_pattern(forbidden_patterns, e, d_arr, p)
             if matched_forbidden is not None:
-                rejection_stats[
-                    f"forbidden_low_weight_pattern:{matched_forbidden.get('id', 'unnamed')}"
-                ] += 1
                 continue
             checks = audit_candidate(
                 m, e, d_arr, p, target, allow_zero_exponents=args.allow_zero_exponents
             )
-        except (ValueError, RuntimeError) as err:
-            rejection_stats[str(err)] += 1
+        except (ValueError, RuntimeError):
             continue
 
         hx_rows = cpm_rows(e, p)
@@ -1082,16 +1059,13 @@ def search_subgroup_instance(name: str, args):
             non_equivalence_method = "combined CSS Tanner graph WL hash differs"
             if candidate_graph_hash == reference_graph_hash:
                 if not args.exact_isomorphism:
-                    rejection_stats["same_invariant_and_wl_hash"] += 1
                     continue
                 if color_preserving_isomorphic(reference_graph, candidate_graph):
-                    rejection_stats["permutation_equivalent_to_reference"] += 1
                     continue
                 non_equivalence_method = "exact combined CSS Tanner graph isomorphism test is false"
         exact_girth_hx = tanner_girth(hx_rows, target["n"])
         exact_girth_hz = tanner_girth(hz_rows, target["n"])
         if exact_girth_hx != target["g"] or exact_girth_hz != target["g"]:
-            rejection_stats["exact_girth_failed"] += 1
             continue
         checks["girth_Hx"] = exact_girth_hx
         checks["girth_Hz"] = exact_girth_hz
@@ -1111,7 +1085,6 @@ def search_subgroup_instance(name: str, args):
                 args.use_even_kernel_parity,
             )
             if args.require_distance and not distance.get("certifies_exact_distance"):
-                rejection_stats["distance_failed"] += 1
                 continue
         record = {
             "instance": name,
@@ -1140,17 +1113,12 @@ def search_subgroup_instance(name: str, args):
         return {
             "instance": name,
             "found": True,
-            "candidate_index": accepted,
-            "samples_tried": sample + 1,
-            "elapsed_sec": time.time() - t0,
             "checks": checks,
             "distance_verification": compact_distance_report(distance),
         }
     return {
         "instance": name,
         "found": False,
-        "samples_tried": args.samples,
-        "elapsed_sec": time.time() - t0,
     }
 
 
@@ -1229,25 +1197,19 @@ def search_instance(name: str, args):
     out_dir.mkdir(parents=True, exist_ok=True)
     forbidden_patterns = load_forbidden_patterns(args.forbidden_patterns, name)
 
-    tried = 0
     accepted = 0
-    rejection_stats = Counter()
-    t0 = time.time()
     for sample in range(args.samples):
-        tried += 1
         if args.sampler == "projected":
             vector = projected_sampler.next()
         elif args.sampler == "local-search":
             try:
                 vector = local_sampler.next()
-            except RuntimeError as err:
-                rejection_stats[str(err)] += 1
+            except RuntimeError:
                 break
         elif args.sampler == "zero-walk":
             try:
                 vector = zero_walk_sampler.next()
-            except RuntimeError as err:
-                rejection_stats[str(err)] += 1
+            except RuntimeError:
                 break
         elif args.sampler == "near-source" and args.near_source_terms > 0:
             terms = 1 + rng.randrange(args.near_source_terms)
@@ -1255,19 +1217,14 @@ def search_instance(name: str, args):
         else:
             vector = random_solution(basis, p, rng)
         e, d_arr = vector_to_exponents(vector, j, l)
-        nonzero_transform = None
         if args.make_nonzero_representative:
-            e, d_arr, nonzero_transform = make_nonzero_representative(e, d_arr, p, rng)
+            e, d_arr, _ = make_nonzero_representative(e, d_arr, p, rng)
         matched_forbidden = matching_forbidden_pattern(forbidden_patterns, e, d_arr, p)
         if matched_forbidden is not None:
-            rejection_stats[
-                f"forbidden_low_weight_pattern:{matched_forbidden.get('id', 'unnamed')}"
-            ] += 1
             continue
         try:
             checks = audit_candidate(m, e, d_arr, p, target, allow_zero_exponents=args.allow_zero_exponents)
-        except ValueError as err:
-            rejection_stats[str(err)] += 1
+        except ValueError:
             continue
         hx_rows = cpm_rows(e, p)
         hz_rows = cpm_rows(d_arr, p)
@@ -1290,16 +1247,13 @@ def search_instance(name: str, args):
             non_equivalence_method = "combined CSS Tanner graph WL hash differs"
             if candidate_graph_hash == reference_graph_hash:
                 if not args.exact_isomorphism:
-                    rejection_stats["same_invariant_and_wl_hash"] += 1
                     continue
                 if color_preserving_isomorphic(reference_graph, candidate_graph):
-                    rejection_stats["permutation_equivalent_to_reference"] += 1
                     continue
                 non_equivalence_method = "exact combined CSS Tanner graph isomorphism test is false"
         exact_girth_hx = tanner_girth(hx_rows, target["n"])
         exact_girth_hz = tanner_girth(hz_rows, target["n"])
         if exact_girth_hx != target["g"] or exact_girth_hz != target["g"]:
-            rejection_stats["exact_girth_failed"] += 1
             continue
         checks["girth_Hx"] = exact_girth_hx
         checks["girth_Hz"] = exact_girth_hz
@@ -1319,7 +1273,6 @@ def search_instance(name: str, args):
                 args.use_even_kernel_parity,
             )
             if args.require_distance and not distance.get("certifies_exact_distance"):
-                rejection_stats["distance_failed"] += 1
                 continue
         record = {
             "instance": name,
@@ -1348,17 +1301,12 @@ def search_instance(name: str, args):
         return {
             "instance": name,
             "found": True,
-            "candidate_index": accepted,
-            "samples_tried": tried,
-            "elapsed_sec": time.time() - t0,
             "checks": checks,
             "distance_verification": compact_distance_report(distance),
         }
     return {
         "instance": name,
         "found": False,
-        "samples_tried": tried,
-        "elapsed_sec": time.time() - t0,
     }
 
 
@@ -1486,12 +1434,12 @@ def main():
         if item["found"]:
             ch = item["checks"]
             print(
-                f"{name}: found candidate_{item['candidate_index']:04d} "
+                f"{name}: found candidate "
                 f"k={ch['k']} girth=({ch['girth_Hx']},{ch['girth_Hz']}) "
                 f"check-triangles=({ch['Hx_check_intersection_triangles']},{ch['Hz_check_intersection_triangles']})"
             )
         else:
-            print(f"{name}: no candidate in {item['samples_tried']} samples")
+            print(f"{name}: no candidate")
     write_json(args.output / "summary.json", summary)
 
 

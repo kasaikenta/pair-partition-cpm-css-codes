@@ -6,8 +6,6 @@ Calderbank--Shor--Steane (CSS) quantum low-density parity-check codes.
 
 Authors: Koki Okada and Kenta Kasai.
 
-License: not yet specified.
-
 If you use this code or the bundled instances, cite the accompanying paper:
 
 ```bibtex
