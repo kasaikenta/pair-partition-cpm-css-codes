@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying paper."
+title: "Pair-Partition CPM CSS Codes"
+version: "0.1.0"
+date-released: "2026-07-15"
+authors:
+  - family-names: "Okada"
+    given-names: "Koki"
+  - family-names: "Kasai"
+    given-names: "Kenta"
+preferred-citation:
+  type: unpublished
+  title: "Pair-Partition Constructions for CPM-Based Quantum LDPC Codes"
+  authors:
+    - family-names: "Okada"
+      given-names: "Koki"
+    - family-names: "Kasai"
+      given-names: "Kenta"
+  year: 2026

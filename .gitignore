@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+output/
+software/cpm_distance/cpm_distance
+software/cpm_distance/cpm_distance_asan
+software/cpm_distance/*.dSYM/
