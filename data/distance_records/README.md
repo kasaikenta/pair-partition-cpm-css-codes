@@ -32,6 +32,31 @@ available:
   isometry used to transfer the lower bound to the other CSS side.  No
   upper-bound witness is claimed.
 
+## Gate Interpretation of the CSS-Swap Records
+
+The `css_swap_audit.json` files for `qc_574_252_18` and
+`qc_944_478_ge20` verify a coordinate permutation `pi` that exchanges the two
+stabilizer row spaces:
+
+```text
+pi(row(H_X)) = row(H_Z),    pi(row(H_Z)) = row(H_X).
+```
+
+Consequently, `P_pi H^{\otimes n}` normalizes the CSS stabilizer group and
+induces a logical Clifford operation.  At the code level, this is a
+Hadamard-type fold-transversal gate built from single-qubit Hadamards and a
+qubit permutation.  The recorded permutations are fixed-point-free
+involutions: 287 disjoint transpositions for `qc_574_252_18`, and 472 for
+`qc_944_478_ge20`.
+
+The audits certify the physical stabilizer action, not a choice of logical
+Pauli basis.  In particular, they do not show that the logical operation is
+`H^{\otimes k}`; the induced logical symplectic map may permute or mix logical
+qubits and requires a separate calculation.  The cost of implementing the
+physical permutation is likewise hardware-dependent.  See
+[Fold-Transversal Clifford Gates for Quantum Codes](https://arxiv.org/abs/2202.06647)
+for the general construction.
+
 Some non-schema JSON files are retained as search logs.  Their
 `prepublication_candidate_sha256` fields identify the search candidate used in
 that log, not the public CPM file.  Fixed public CPM files are identified by
