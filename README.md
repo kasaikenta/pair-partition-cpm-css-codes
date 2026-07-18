@@ -120,6 +120,36 @@ explicit non-stabilizer zero-syndrome representatives.  For the
 column-weight-four instances, the corresponding summary, lower-bound, and
 witness records are stored in the same directory.
 
+## CSS-Side Isometries and Fold-Transversal Clifford Gates
+
+The public records for `qc_574_252_18` and `qc_944_478_ge20` include verified
+Hamming-isometric coordinate permutations `pi` satisfying
+
+```text
+pi(row(H_X)) = row(H_Z),    pi(row(H_Z)) = row(H_X).
+```
+
+The records use these isometries to transfer distance information between the
+two CSS sides.  They also have a gate-level consequence: the physical
+operation `P_pi H^{\otimes n}` normalizes the stabilizer group, so at the code
+level it implements a logical Clifford operation using only single-qubit
+Hadamards and a qubit permutation.  This is a Hadamard-type fold-transversal
+gate in the sense of [Breuckmann and Burton](https://arxiv.org/abs/2202.06647).
+
+For `qc_574_252_18`, the verified coordinate permutation is a fixed-point-free
+involution consisting of 287 disjoint transpositions.  For
+`qc_944_478_ge20`, it is likewise a fixed-point-free involution, with 472
+disjoint transpositions.  The machine-readable witnesses are
+[`qc_574_252_18/css_swap_audit.json`](data/distance_records/qc_574_252_18/css_swap_audit.json)
+and
+[`qc_944_478_ge20/css_swap_audit.json`](data/distance_records/qc_944_478_ge20/css_swap_audit.json).
+
+This stabilizer-level statement does **not** identify the induced logical gate
+with independent Hadamards on all encoded qubits.  The logical symplectic
+action may permute or mix logical degrees of freedom and must be computed
+separately.  The physical cost and fault-tolerance implications of realizing
+the permutation also depend on the hardware connectivity and implementation.
+
 The retained forbidden-pattern bank currently included in this repository is
 `data/forbidden/qc_848_430_18_forbidden_patterns.json`, with 27 recorded
 patterns for `qc_848_430_18` (one of weight 14 and 26 of weight 16).  These
