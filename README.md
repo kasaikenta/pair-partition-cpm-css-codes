@@ -1,12 +1,25 @@
-# Pair-Partition CPM CSS Codes
+# Pair-Partition CPM CSS Software
 
-This repository contains construction and verification utilities for the
-pair-partition construction of circulant-permutation-matrix (CPM) based
+This repository provides construction, search, and verification software for
+pair-partition circulant-permutation-matrix (CPM) based
 Calderbank--Shor--Steane (CSS) quantum low-density parity-check codes.
 
 Authors: Koki Okada and Kenta Kasai.
 
-If you use this code or the bundled instances, cite the accompanying paper:
+## Code data and software
+
+The project webpage is the authoritative catalogue for the reported code
+parameters, fixed exponent arrays, CPM matrices, distance records, logical
+representatives, and SHA-256 manifests:
+
+<https://kasai.ict.eng.isct.ac.jp/pair_partition_cpm_css_codes_20260714.html>
+
+This GitHub repository is the software distribution.  Instance files retained
+under `data/` are program inputs and regression fixtures; they are not a second
+code catalogue.  Use the project webpage for the current list of reported
+codes and their verified parameters.
+
+If you use the software, cite the accompanying paper:
 
 ```bibtex
 @unpublished{okadaKasaiPairPartitionCPM2026,
@@ -17,35 +30,25 @@ If you use this code or the bundled instances, cite the accompanying paper:
 }
 ```
 
-The construction data are also summarized at:
+## Software
 
-<https://kasai.ict.eng.isct.ac.jp/pair_partition_cpm_css_codes_20260714.html>
-
-## Contents
-
-- `data/reconstructed_instances/`: pair-partition arrays and CPM exponent
-  arrays for the finite instances discussed in the paper.
-- `data/distance_records/`: exhaustive-search records and explicit witness
-  records used for the reported distances.
-- `data/forbidden/`: retained forbidden relative-pattern banks used as search
-  prefilters.  These are not distance certificates.
-- `data/manifest-sha256.txt`: SHA-256 checksums for the public construction,
-  distance-record, and retained forbidden-bank files.
-- `scripts/construct_pair_partition_cpm_css_codes.py`: builds `H_X` and `H_Z`
-  from `(M_ij)`, `(e_jl)`, and `(d_jl)`, and checks the construction
+- `scripts/construct_pair_partition_cpm_css_codes.py`: constructs `H_X` and
+  `H_Z` from `(M_ij)`, `(e_jl)`, and `(d_jl)`, then checks the construction
   conditions.
-- `scripts/search_inequivalent_pair_partition_cpm_css_codes.py`: samples new
-  exponent assignments from the same paired-difference equations and screens
-  them for rank, girth, and graph invariants.
-- `software/cpm_distance/`: C++ low-weight search used to certify CSS distance
-  lower bounds and to find non-stabilizer representatives.
-- `LICENSE`: MIT license for the software and associated data files in this
-  repository.
+- `scripts/search_inequivalent_pair_partition_cpm_css_codes.py`: samples
+  exponent assignments satisfying the paired-difference equations and screens
+  them using rank, girth, and graph invariants.
+- `software/cpm_distance/`: C++ low-weight search for CSS distance lower-bound
+  verification and non-stabilizer representatives.
+- `.github/workflows/smoke.yml`: reconstructs test fixtures, builds the distance
+  verifier, runs small exhaustive tests, and checks schema-compatible records.
+
+The workflow does not rerun the large lower-bound searches.
 
 ## Setup
 
 Python 3.10 or later is recommended.  The construction script uses only the
-standard library.  The inequivalent-candidate search uses `numpy` and
+standard library.  The candidate search additionally uses `numpy` and
 `networkx`.
 
 ```sh
@@ -58,26 +61,23 @@ Build the optional C++ distance verifier:
 make -C software/cpm_distance
 ```
 
-The GitHub Actions smoke workflow reconstructs the bundled paper instances,
-builds the C++ verifier, runs its small exhaustive tests, and checks every
-schema-compatible public distance record against the reconstructed `.cpm`
-input.  It does not rerun the large lower-bound searches.
+## Construct the test fixtures
 
-## Construct the Bundled Instances
-
-From the repository root:
+From the repository root, run:
 
 ```sh
 python3 scripts/construct_pair_partition_cpm_css_codes.py
 ```
 
-This writes `.cpm` files, sparse row lists, and audit JSON files to
-`output/constructed_instances/`.
+This writes CPM files, sparse row lists, and audit records to
+`output/constructed_instances/`.  The inputs under `data/` exist to exercise
+the programs and reproduce software checks.  Their descriptive metadata is
+maintained on the project webpage.
 
-## Search for a New Candidate
+## Search for a candidate
 
-The search script keeps the same algebraic construction but samples new
-solutions of the paired-difference equations.  A small example command is:
+The search script samples solutions of the paired-difference equations.  For
+example:
 
 ```sh
 python3 scripts/search_inequivalent_pair_partition_cpm_css_codes.py \
@@ -87,52 +87,10 @@ python3 scripts/search_inequivalent_pair_partition_cpm_css_codes.py \
   --output output/search_qc_590_240_12
 ```
 
-The search output is a candidate record and a `.cpm` file.  A distance claim
-requires a separate complete low-weight search; see `software/cpm_distance/`.
-
-## Bundled Instances
-
-| instance | [[n,k,d]] | girth | (J,L) | P |
-| --- | ---: | ---: | ---: | ---: |
-| `qc_472_122_14` | `[[472,122,14]]` | 6 | (3,8) | 59 |
-| `qc_488_126_14` | `[[488,126,14]]` | 6 | (3,8) | 61 |
-| `qc_530_216_12` | `[[530,216,12]]` | 6 | (3,10) | 53 |
-| `qc_590_240_12` | `[[590,240,12]]` | 6 | (3,10) | 59 |
-| `qc_1524_766_14` | `[[1524,766,14]]` | 6 | (3,12) | 127 |
-| `qc_3122_1788_16` | `[[3122,1788,16]]` | 6 | (3,14) | 223 |
-| `qc_276_98_14` | `[[276,98,14]]` | 6 | (4,12) | 23 |
-| `qc_372_130_16` | `[[372,130,16]]` | 6 | (4,12) | 31 |
-| `qc_518_228_16` | `[[518,228,16]]` | 6 | (4,14) | 37 |
-| `qc_574_252_18` | `[[574,252,18]]` | 6 | (4,14) | 41 |
-| `qc_848_430_18` | `[[848,430,18]]` | 6 | (4,16) | 53 |
-| `qc_944_478_ge20` | `[[944,478,>=20]]` | 6 | (4,16) | 59 |
-
-The values of `d` are the distances reported in the accompanying paper, except
-that `qc_944_478_ge20` is recorded with the certified lower bound `d >= 20`.
-The construction script checks the matrix construction data; the distance
-verifier is provided separately so that distance searches can be rerun when
-needed.
-
-Distance records for the paper instances are under `data/distance_records/`.
-For the column-weight-three instances, the `distance_{X,Z}_lower.json` files
-are exhaustive-search records and the `distance_{X,Z}_witness.json` files give
-explicit non-stabilizer zero-syndrome representatives.  For the
-column-weight-four instances, the corresponding summary, lower-bound, and
-witness records are stored in the same directory.
-
-The retained forbidden-pattern bank currently included in this repository is
-`data/forbidden/qc_848_430_18_forbidden_patterns.json`, with 27 recorded
-patterns for `qc_848_430_18` (one of weight 14 and 26 of weight 16).  These
-patterns are search prefilters mined from rejected or neighboring candidates;
-they are not used as distance certificates for the published matrix.  The
-search-pattern banks for the other bundled paper instances were not retained,
-so their bank contents are unknown.  Absence of a retained bank should not be
-interpreted as a zero-pattern bank.
-
-The legacy instance `qc_424_110_12` is kept in
-`data/reconstructed_instances/qc_424_110_12/` for reproducibility, but it is
-not part of Table 1 of the accompanying paper.
+The output is a candidate record and a CPM file.  A distance claim requires a
+separate complete low-weight search with `software/cpm_distance/`.
 
 ## License
 
-This repository is released under the MIT License; see `LICENSE`.
+The software and its regression fixtures are released under the MIT License;
+see `LICENSE`.
