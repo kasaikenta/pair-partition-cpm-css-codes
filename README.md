@@ -63,6 +63,16 @@ builds the C++ verifier, runs its small exhaustive tests, and checks every
 schema-compatible public distance record against the reconstructed `.cpm`
 input.  It does not rerun the large lower-bound searches.
 
+## Public exact-distance certificate bundles
+
+Machine-verifiable certificate bundles for every code in the public catalogue
+are hosted with the code information on the special website.  This repository
+contains only the programs used to verify those artifacts, preserving the
+project split between GitHub software and website certificate data.
+
+See [PUBLIC_DISTANCE_CERTIFICATES.md](PUBLIC_DISTANCE_CERTIFICATES.md) for the
+uniform verification command, verification scope, and specialized tools.
+
 ## Construct the Bundled Instances
 
 From the repository root:

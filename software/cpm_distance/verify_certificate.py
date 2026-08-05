@@ -64,19 +64,121 @@ def main():
     args = ap.parse_args()
     name, p, ell, ex, ez = read_instance(args.input)
     cert = json.loads(Path(args.certificate).read_text())
-    assert cert["schema"] == "cpm-distance-certificate-v1"
+    assert cert["schema"] in {
+        "cpm-distance-certificate-v1",
+        "cpm-distance-branch-certificate-v1",
+        "cpm-distance-branch2-certificate-v1",
+        "cpm-distance-branch3-certificate-v1",
+        "cpm-distance-branch4-certificate-v1",
+        "cpm-distance-branch5-certificate-v1",
+        "cpm-distance-branch6-certificate-v1",
+        "cpm-distance-branch7-certificate-v1",
+        "cpm-distance-random-prefix-witness-probe-v1",
+        "cpm-distance-sat-certificate-v1",
+    }
+    sat_certificate = cert["schema"] == "cpm-distance-sat-certificate-v1"
+    branch_shard = cert["schema"] in {
+        "cpm-distance-branch-certificate-v1",
+        "cpm-distance-branch2-certificate-v1",
+        "cpm-distance-branch3-certificate-v1",
+        "cpm-distance-branch4-certificate-v1",
+        "cpm-distance-branch5-certificate-v1",
+        "cpm-distance-branch6-certificate-v1",
+        "cpm-distance-branch7-certificate-v1",
+    }
+    branch2_shard = cert["schema"] == \
+        "cpm-distance-branch2-certificate-v1"
+    branch2_shard = branch2_shard or cert["schema"] == \
+        "cpm-distance-branch3-certificate-v1"
+    branch2_shard = branch2_shard or cert["schema"] == \
+        "cpm-distance-branch4-certificate-v1"
+    branch2_shard = branch2_shard or cert["schema"] == \
+        "cpm-distance-branch5-certificate-v1"
+    branch2_shard = branch2_shard or cert["schema"] == \
+        "cpm-distance-branch6-certificate-v1"
+    branch2_shard = branch2_shard or cert["schema"] == \
+        "cpm-distance-branch7-certificate-v1"
+    branch3_shard = cert["schema"] in {
+        "cpm-distance-branch3-certificate-v1",
+        "cpm-distance-branch4-certificate-v1",
+        "cpm-distance-branch5-certificate-v1",
+        "cpm-distance-branch6-certificate-v1",
+        "cpm-distance-branch7-certificate-v1",
+    }
+    branch4_shard = cert["schema"] in {
+        "cpm-distance-branch4-certificate-v1",
+        "cpm-distance-branch5-certificate-v1",
+        "cpm-distance-branch6-certificate-v1",
+        "cpm-distance-branch7-certificate-v1",
+    }
+    branch5_shard = cert["schema"] in {
+        "cpm-distance-branch5-certificate-v1",
+        "cpm-distance-branch6-certificate-v1",
+        "cpm-distance-branch7-certificate-v1",
+    }
+    branch6_shard = cert["schema"] in {
+        "cpm-distance-branch6-certificate-v1",
+        "cpm-distance-branch7-certificate-v1",
+    }
+    branch7_shard = cert["schema"] == \
+        "cpm-distance-branch7-certificate-v1"
+    random_prefix_probe = cert["schema"] == \
+        "cpm-distance-random-prefix-witness-probe-v1"
     assert cert["instance"] == name
     assert cert["n"] == p * ell and cert["P"] == p
     assert cert["base_columns"] == ell
-    expected_roots = list(range(cert["root_start"], cert["root_end"]))
-    completed = sorted(cert["completed_roots"])
-    assert len(completed) == len(set(completed)), "duplicate completed root"
-    if cert["complete"]:
-        assert not cert["found"]
-        assert completed == expected_roots, "incomplete root coverage"
-    if cert["qc_root_reduction"]:
-        assert cert["max_weight"] < p
-        assert 0 <= cert["root_start"] <= cert["root_end"] <= ell
+    if not sat_certificate:
+        expected_roots = list(range(cert["root_start"], cert["root_end"]))
+        completed = sorted(cert["completed_roots"])
+        assert len(completed) == len(set(completed)), "duplicate completed root"
+        if cert["complete"]:
+            assert not cert["found"]
+            assert completed == expected_roots, "incomplete root coverage"
+        if random_prefix_probe:
+            assert not cert["complete"], \
+                "random prefix cannot certify a lower bound"
+            assert cert["root_end"] == cert["root_start"] + 1
+            choices = cert["random_prefix_choices"]
+            counts = cert["random_prefix_counts"]
+            assert len(choices) == len(counts)
+            assert len(choices) <= cert["random_prefix_depth"]
+            assert all(0 <= choice < count
+                       for choice, count in zip(choices, counts))
+        if cert["qc_root_reduction"]:
+            # The max_weight < P condition is needed only when absence of a
+            # witness is certified by fixing one cyclic representative.
+            if not cert["found"]:
+                assert cert["max_weight"] < p
+            assert 0 <= cert["root_start"] <= cert["root_end"] <= ell
+        if branch_shard:
+            assert cert["root_end"] == cert["root_start"] + 1
+            if cert["branch_count"]:
+                assert 0 <= cert["branch_start"] < \
+                    cert["branch_end"] <= cert["branch_count"]
+        if branch2_shard and cert["branch2_count"]:
+            assert cert["branch_end"] == cert["branch_start"] + 1
+            assert 0 <= cert["branch2_start"] < \
+                cert["branch2_end"] <= cert["branch2_count"]
+        if branch3_shard and cert["branch3_count"]:
+            assert cert["branch2_end"] == cert["branch2_start"] + 1
+            assert 0 <= cert["branch3_start"] < \
+                cert["branch3_end"] <= cert["branch3_count"]
+        if branch4_shard and cert["branch4_count"]:
+            assert cert["branch3_end"] == cert["branch3_start"] + 1
+            assert 0 <= cert["branch4_start"] < \
+                cert["branch4_end"] <= cert["branch4_count"]
+        if branch5_shard and cert["branch5_count"]:
+            assert cert["branch4_end"] == cert["branch4_start"] + 1
+            assert 0 <= cert["branch5_start"] < \
+                cert["branch5_end"] <= cert["branch5_count"]
+        if branch6_shard and cert["branch6_count"]:
+            assert cert["branch5_end"] == cert["branch5_start"] + 1
+            assert 0 <= cert["branch6_start"] < \
+                cert["branch6_end"] <= cert["branch6_count"]
+        if branch7_shard and cert["branch7_count"]:
+            assert cert["branch6_end"] == cert["branch6_start"] + 1
+            assert 0 <= cert["branch7_start"] < \
+                cert["branch7_end"] <= cert["branch7_count"]
 
     hx, hz = lifted_rows(ex, p, ell), lifted_rows(ez, p, ell)
     if cert["mode"] == "classical":
@@ -91,9 +193,14 @@ def main():
     check_bits = row_bits(checks)
     all_one = (1 << (p * ell)) - 1
     even_kernel = in_span(all_one, gf2_basis(check_bits))
-    assert cert.get("kernel_even_weight", False) == even_kernel
+    reported_even_kernel = cert.get("kernel_even_weight", False)
+    # The search executable reports only its directly detected sufficient
+    # condition.  The independent span test can prove even kernel weight in
+    # additional instances, so a false report need not contradict it.
+    if reported_even_kernel:
+        assert even_kernel
     expected_limit = cert["max_weight"] - (
-        1 if even_kernel and cert["max_weight"] % 2 else 0)
+        1 if reported_even_kernel and cert["max_weight"] % 2 else 0)
     assert cert.get("effective_max_weight", cert["max_weight"]) == expected_limit
 
     if cert["found"]:
@@ -107,6 +214,11 @@ def main():
         if stabilizers:
             assert not in_span(x, gf2_basis(row_bits(stabilizers))), \
                 "witness lies in stabilizer row space"
+        if sat_certificate:
+            assert len(support) >= cert.get("min_weight", 1)
+    elif sat_certificate:
+        raise AssertionError(
+            "UNSAT SAT certificates require an independently checked proof")
     print(f"OK: {Path(args.certificate).name}")
 
 
